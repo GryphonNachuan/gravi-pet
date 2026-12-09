@@ -23,7 +23,7 @@ const COMP = {
 }
 const img = (body, comp = 'single', bg = BG_GREEN) => `${body}\n\n${STYLE}\n${COMP[comp]}\n${bg}`
 
-const CAMERA = (loop) => `CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame.${loop ? ' The last frame returns cleanly to the first frame pose for a seamless loop.' : ''} No text.`
+const CAMERA = (loop) => `Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.${loop ? ' Seamless loop returning smoothly to the starting pose.' : ''}`
 const vid = (body, loop = true) => `${body}\n\n${CAMERA(loop)}`
 
 // ---------- forms ----------
@@ -67,29 +67,29 @@ const ACTIONS = {
     zh: '待机', loop: true,
     key: 'calm hovering idle pose, slight confident smile, ears perked up, chest gem softly lit.',
     keyArmless: 'gentle bouncing idle pose, tiny cheeky fang smile, small pointy ears perked up.',
-    vid: 'Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.',
+    vid: 'The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.',
   },
   think: {
     zh: '思考', loop: true,
     key: 'thinking pose, one small hand on its chin, eyes looking upward, a simple small pixel thought bubble with three dots above its head.',
     keyArmless: 'thinking pose, tilted slightly to one side, eyes looking upward, a simple small pixel thought bubble with three dots above its head.',
-    vid: 'Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.',
-    vidArmless: 'Simple pixel animation: the little round limbless creature tilts gently left and right, ears wiggle, the three dots in the thought bubble appear one by one while keeping the entire thought bubble completely inside the frame.',
+    vid: 'The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.',
+    vidArmless: 'The small round floating pixel creature tilts gently left and right in place while its golden eyes glance upward and the three pixel dots inside the white thought bubble blink on one by one.',
   },
   work: {
     zh: '工作', loop: true,
     key: 'focused working pose, leaning forward tapping on a simple small dark pixel notepad/tablet floating in front of it, determined eyes, tiny yellow spark.',
     keyArmless: 'focused working pose, bouncing eagerly on a tiny dark pixel button/pad in front of it, determined eyes, tiny yellow spark.',
-    vid: 'Snappy retro pixel animation: the creature stays in place and taps quickly and rhythmically on the small floating pad, little pixel sparks pop up gently, ears bounce slightly with focus, feet stay completely inside the frame.',
-    vidArmless: 'Snappy retro pixel animation: the little round creature (STRICTLY no arms and no legs—keep its round limbless ball body throughout) makes small gentle bounces in place onto the tiny pad, little pixel sparks pop up on each bounce, keeping both ear tips and the entire pad well inside the frame.',
+    vid: 'The small dark pixel creature stays calmly in place, rapidly tapping the small dark pixel tablet in its hands while tiny cyan and yellow pixel sparks blink softly above the screen.',
+    vidArmless: 'The small round floating pixel creature squishes and bounces gently up and down in place onto the small dark button directly beneath it, with tiny yellow pixel sparks blinking beside the button on each bounce.',
     byForm: {
       voyager: {
         key: 'scouting pose, holding its tiny spyglass up to one eye looking ahead, red pixel scarf fluttering gently, excited expression.',
-        vid: 'The creature peers through its spyglass, nods eagerly, small wings flap slowly and red scarf flutters.',
+        vid: 'The dark pixel creature stays in place peering through its tiny spyglass, nodding gently while its small wings flap slowly and its red pixel scarf flutters.',
       },
       quill: {
         key: 'writing pose, jotting on a small floating pixel parchment page with its glowing feather quill, calm focused expression.',
-        vid: 'The creature moves its feather quill briskly across the small floating page, tiny light dots appear on the page, cloak hem sways softly.',
+        vid: 'The dark pixel creature stays in place moving its glowing feather quill briskly across the floating page while tiny light dots appear and its cloak hem sways softly.',
       },
     },
   },
@@ -97,18 +97,19 @@ const ACTIONS = {
     zh: '完成·开心', loop: false,
     key: 'happy victory pose, both arms raised up, joyful closed arc eyes, wide grin, a few crisp yellow pixel sparkles around it.',
     keyArmless: 'happy victory hop, stretched upward joyfully, closed arc eyes, wide grin, a few crisp yellow pixel sparkles around it.',
-    vid: 'Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.',
-    vidArmless: 'Classic virtual pet happy animation: the little creature bounces up joyfully in place, does a cute spin, tiny yellow pixel stars pop around it, then settles back.',
+    vid: 'The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.',
+    vidArmless: 'The small round floating pixel creature bounces gently in place with joyful closed eyes while the golden pixel sparkles around it twinkle brightly.',
   },
   error: {
     zh: '报错', loop: false,
     key: 'classic RPG dizzy pose, pixel spiral eyes, tilted slightly, a tiny pixel sweat drop and a small gray puff of smoke above its head.',
-    vid: 'Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.',
+    vid: 'The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.',
+    vidArmless: 'The small round floating pixel creature shivers and sways gently left and right in place, its golden spiral eyes slowly rotating while the tiny blue sweat drop and small gray pixel cloud above its head pulse softly.',
   },
   sleep: {
     zh: '睡觉', loop: true,
     key: 'cozy sleeping pose resting low, curled slightly, eyes peacefully shut, simple small pixel "Z" letters floating above its head.',
-    vid: 'Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.',
+    vid: 'The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.',
   },
   drag: {
     zh: '被拖拽', loop: true,
@@ -243,7 +244,7 @@ p('**进度建议**：第一阶段（01–20，19 图 + 16 视频）做完即可
 p()
 p('## 🔄 第一阶段待重做清单（共 10 段视频，无需重画首帧图）')
 p()
-p('> 所有 19 张首帧图已全部通过；已自动生成 16:9 纯绿幕补边图放在 `assets/keyframes_16x9/`，直接上传到 Flow 视频模式的 **帧（首帧 + 尾帧）** 即可彻底避免上下裁切。')
+p('> ⚠️ **关键操作**：重做时**绝对不要**直接选 Flow 里原来的 1:1 图（1:1 图塞进 16:9 视频一定会被 Flow 强行裁掉上下！）。请点击 Flow 输入框的 `+` → **从本地上传 `assets/keyframes_16x9/` 里已补好 16:9 纯绿边的 PNG** 作为首帧和尾帧！')
 p()
 p('| 编号 | 目标视频 | 上传的首帧 / 尾帧（16:9 补边图） | 重做原因 |')
 p('|---|---|---|---|')
@@ -298,7 +299,7 @@ entryEvolve(
   'assets/keyframes_16x9/bit/idle.png',
   'assets/keyframes_16x9/byte/idle.png',
   'assets/video/bit/evolve.mp4',
-  'Classic digital monster evolution pixel animation: the tiny round baby dark creature from the first frame hops slightly in place as its cyan belly gem flares brightly, a clean swirling aura of white and cyan pixel light and rising pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and sprouts stubby arms, feet and a tail, then the bright flash pops outward into pixel sparkles to cleanly reveal the exact Rookie-stage dark creature shown in the last frame, landing proudly into the last frame pose with both ears and feet staying completely inside the frame.',
+  'The small round creature in the first frame glows brightly from its cyan chest gem, briefly wrapping in a clean white-and-cyan pixel flash with tiny twinkling stars, then smoothly morphing in place into the standing dark pixel creature in the last frame.',
   'bit/evolve'
 )
 

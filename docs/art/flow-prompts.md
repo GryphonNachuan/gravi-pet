@@ -16,7 +16,7 @@
 
 ## 🔄 第一阶段待重做清单（共 10 段视频，无需重画首帧图）
 
-> 所有 19 张首帧图已全部通过；已自动生成 16:9 纯绿幕补边图放在 `assets/keyframes_16x9/`，直接上传到 Flow 视频模式的 **帧（首帧 + 尾帧）** 即可彻底避免上下裁切。
+> ⚠️ **关键操作**：重做时**绝对不要**直接选 Flow 里原来的 1:1 图（1:1 图塞进 16:9 视频一定会被 Flow 强行裁掉上下！）。请点击 Flow 输入框的 `+` → **从本地上传 `assets/keyframes_16x9/` 里已补好 16:9 纯绿边的 PNG** 作为首帧和尾帧！
 
 | 编号 | 目标视频 | 上传的首帧 / 尾帧（16:9 补边图） | 重做原因 |
 |---|---|---|---|
@@ -105,7 +105,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Simple classic virtual pet animation: the egg bobs gently up and down, the tiny floating star spark twinkles softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 06 · 数码蛋 · 活动时晃动（wobble）
@@ -126,7 +126,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Simple classic virtual pet animation: the egg rocks side to side three times energetically, the tiny crack flickers softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 07 · 数码蛋 · 孵化（hatch）
@@ -147,7 +147,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Classic virtual pet egg hatching animation: the dark pixel egg from the first frame wobbles and trembles, its cyan crack flares into a crisp white-cyan pixel flash, the shell halves pop apart and vanish into tiny cyan pixel sparks, smoothly revealing the exact tiny round charcoal-navy baby creature with pointy ears, amber-gold eyes and cyan belly gem shown in the last frame, which hops once and blinks curiously as it settles cleanly into the last frame pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.
 ```
 
 ### 幼年期 Gravi Bit · 基础动作
@@ -168,9 +168,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/bit/idle.mp4`
 
 ```text
-Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.
+The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 09 · 幼年期 Gravi Bit · 思考（think） 🔄【待重做视频】
@@ -190,9 +190,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/bit/think.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/bit/think.mp4`
 
 ```text
-Simple pixel animation: the little round limbless creature tilts gently left and right, ears wiggle, the three dots in the thought bubble appear one by one while keeping the entire thought bubble completely inside the frame.
+The small round floating pixel creature tilts gently left and right in place while its golden eyes glance upward and the three pixel dots inside the white thought bubble blink on one by one.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 10 · 幼年期 Gravi Bit · 工作（work） 🔄【待重做视频】
@@ -212,9 +212,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/bit/work.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/bit/work.mp4`
 
 ```text
-Snappy retro pixel animation: the little round creature (STRICTLY no arms and no legs—keep its round limbless ball body throughout) makes small gentle bounces in place onto the tiny pad, little pixel sparks pop up on each bounce, keeping both ear tips and the entire pad well inside the frame.
+The small round floating pixel creature squishes and bounces gently up and down in place onto the small dark button directly beneath it, with tiny yellow pixel sparks blinking beside the button on each bounce.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 11 · 幼年期 Gravi Bit · 完成·开心（happy）
@@ -233,9 +233,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/bit/happy.mp4`
 
 ```text
-Classic virtual pet happy animation: the little creature bounces up joyfully in place, does a cute spin, tiny yellow pixel stars pop around it, then settles back.
+The small round floating pixel creature bounces gently in place with joyful closed eyes while the golden pixel sparkles around it twinkle brightly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 12 · 幼年期 Gravi Bit · 报错（error） 🔄【待重做视频】
@@ -255,9 +255,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/bit/error.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/bit/error.mp4`
 
 ```text
-Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.
+The small round floating pixel creature shivers and sways gently left and right in place, its golden spiral eyes slowly rotating while the tiny blue sweat drop and small gray pixel cloud above its head pulse softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 13 · 幼年期 Gravi Bit · 睡觉（sleep）
@@ -276,9 +276,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/bit/sleep.mp4`
 
 ```text
-Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.
+The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 成长期 Gravi Byte · 基础动作
@@ -300,9 +300,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/idle.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/idle.mp4`
 
 ```text
-Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.
+The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 15 · 成长期 Gravi Byte · 思考（think） 🔄【待重做视频】
@@ -322,9 +322,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/think.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/think.mp4`
 
 ```text
-Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.
+The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 16 · 成长期 Gravi Byte · 工作（work） 🔄【待重做视频】
@@ -344,9 +344,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/work.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/work.mp4`
 
 ```text
-Snappy retro pixel animation: the creature stays in place and taps quickly and rhythmically on the small floating pad, little pixel sparks pop up gently, ears bounce slightly with focus, feet stay completely inside the frame.
+The small dark pixel creature stays calmly in place, rapidly tapping the small dark pixel tablet in its hands while tiny cyan and yellow pixel sparks blink softly above the screen.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 17 · 成长期 Gravi Byte · 完成·开心（happy） 🔄【待重做视频】
@@ -366,9 +366,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/happy.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/happy.mp4`
 
 ```text
-Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.
+The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 18 · 成长期 Gravi Byte · 报错（error） 🔄【待重做视频】
@@ -388,9 +388,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/error.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/error.mp4`
 
 ```text
-Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.
+The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 19 · 成长期 Gravi Byte · 睡觉（sleep） 🔄【待重做视频】
@@ -410,9 +410,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/sleep.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/sleep.mp4`
 
 ```text
-Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.
+The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 进化过渡动画（幼年期 → 成长期）
@@ -422,9 +422,9 @@ CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The 
 - 类型：🎬 视频（无需新画首帧图）　首帧：`assets/keyframes_16x9/bit/idle.png`　尾帧：`assets/keyframes_16x9/byte/idle.png`　保存为：`assets/video/bit/evolve.mp4`
 
 ```text
-Classic digital monster evolution pixel animation: the tiny round baby dark creature from the first frame hops slightly in place as its cyan belly gem flares brightly, a clean swirling aura of white and cyan pixel light and rising pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and sprouts stubby arms, feet and a tail, then the bright flash pops outward into pixel sparkles to cleanly reveal the exact Rookie-stage dark creature shown in the last frame, landing proudly into the last frame pose with both ears and feet staying completely inside the frame.
+The small round creature in the first frame glows brightly from its cyan chest gem, briefly wrapping in a clean white-and-cyan pixel flash with tiny twinkling stars, then smoothly morphing in place into the standing dark pixel creature in the last frame.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.
 ```
 
 ---
@@ -451,7 +451,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The little creature dangles and sways gently left and right, wiggling its ears, blinking in surprise.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 22 · 幼年期 Gravi Bit · 待审批提醒（alert）
@@ -472,7 +472,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The little creature hops eagerly in place, ears flapping, the yellow pixel exclamation mark bounces up and down.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 23 · 幼年期 Gravi Bit · 升级（levelup）
@@ -493,7 +493,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Clean classic RPG level-up animation: the chest gem shines brightly, a simple ring of golden and cyan pixel stars spirals upward around the creature, it strikes a proud pose, then returns to the starting pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 成长期 Gravi Byte · 扩展动作
@@ -516,7 +516,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature dangles and sways gently left and right, kicking its little feet (or wiggling ears), blinking in surprise.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 25 · 成长期 Gravi Byte · 待审批提醒（alert）
@@ -537,7 +537,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature waves eagerly and hops in place, the yellow pixel exclamation mark bounces up and down.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 26 · 成长期 Gravi Byte · 升级（levelup）
@@ -558,7 +558,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Clean classic RPG level-up animation: the chest gem shines brightly, a simple ring of golden and cyan pixel stars spirals upward around the creature, it strikes a proud pose, then returns to the starting pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ---
@@ -633,9 +633,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/kernel/idle.mp4`
 
 ```text
-Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.
+The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 32 · 完全体·工程师 Gravi Kernel · 思考（think）
@@ -654,9 +654,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/kernel/think.mp4`
 
 ```text
-Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.
+The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 33 · 完全体·工程师 Gravi Kernel · 工作（work）
@@ -675,9 +675,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/kernel/work.mp4`
 
 ```text
-Snappy retro pixel animation: the creature stays in place and taps quickly and rhythmically on the small floating pad, little pixel sparks pop up gently, ears bounce slightly with focus, feet stay completely inside the frame.
+The small dark pixel creature stays calmly in place, rapidly tapping the small dark pixel tablet in its hands while tiny cyan and yellow pixel sparks blink softly above the screen.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 34 · 完全体·工程师 Gravi Kernel · 完成·开心（happy）
@@ -696,9 +696,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/kernel/happy.mp4`
 
 ```text
-Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.
+The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 35 · 完全体·工程师 Gravi Kernel · 报错（error）
@@ -717,9 +717,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/kernel/error.mp4`
 
 ```text
-Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.
+The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 36 · 完全体·工程师 Gravi Kernel · 睡觉（sleep）
@@ -738,9 +738,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/kernel/sleep.mp4`
 
 ```text
-Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.
+The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 37 · 完全体·工程师 Gravi Kernel · 被拖拽（drag）
@@ -761,7 +761,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature dangles and sways gently left and right, kicking its little feet (or wiggling ears), blinking in surprise.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 38 · 完全体·工程师 Gravi Kernel · 待审批提醒（alert）
@@ -782,7 +782,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature waves eagerly and hops in place, the yellow pixel exclamation mark bounces up and down.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 39 · 完全体·工程师 Gravi Kernel · 升级（levelup）
@@ -803,7 +803,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Clean classic RPG level-up animation: the chest gem shines brightly, a simple ring of golden and cyan pixel stars spirals upward around the creature, it strikes a proud pose, then returns to the starting pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 完全体·探险家 Gravi Voyager · 动作
@@ -824,9 +824,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/voyager/idle.mp4`
 
 ```text
-Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.
+The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 41 · 完全体·探险家 Gravi Voyager · 思考（think）
@@ -845,9 +845,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/voyager/think.mp4`
 
 ```text
-Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.
+The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 42 · 完全体·探险家 Gravi Voyager · 工作（work）
@@ -866,9 +866,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/voyager/work.mp4`
 
 ```text
-The creature peers through its spyglass, nods eagerly, small wings flap slowly and red scarf flutters.
+The dark pixel creature stays in place peering through its tiny spyglass, nodding gently while its small wings flap slowly and its red pixel scarf flutters.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 43 · 完全体·探险家 Gravi Voyager · 完成·开心（happy）
@@ -887,9 +887,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/voyager/happy.mp4`
 
 ```text
-Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.
+The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 44 · 完全体·探险家 Gravi Voyager · 报错（error）
@@ -908,9 +908,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/voyager/error.mp4`
 
 ```text
-Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.
+The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 45 · 完全体·探险家 Gravi Voyager · 睡觉（sleep）
@@ -929,9 +929,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/voyager/sleep.mp4`
 
 ```text
-Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.
+The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 46 · 完全体·探险家 Gravi Voyager · 被拖拽（drag）
@@ -952,7 +952,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature dangles and sways gently left and right, kicking its little feet (or wiggling ears), blinking in surprise.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 47 · 完全体·探险家 Gravi Voyager · 待审批提醒（alert）
@@ -973,7 +973,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature waves eagerly and hops in place, the yellow pixel exclamation mark bounces up and down.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 48 · 完全体·探险家 Gravi Voyager · 升级（levelup）
@@ -994,7 +994,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Clean classic RPG level-up animation: the chest gem shines brightly, a simple ring of golden and cyan pixel stars spirals upward around the creature, it strikes a proud pose, then returns to the starting pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 完全体·书写者 Gravi Quill · 动作
@@ -1015,9 +1015,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/quill/idle.mp4`
 
 ```text
-Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.
+The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 50 · 完全体·书写者 Gravi Quill · 思考（think）
@@ -1036,9 +1036,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/quill/think.mp4`
 
 ```text
-Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.
+The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 51 · 完全体·书写者 Gravi Quill · 工作（work）
@@ -1057,9 +1057,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/quill/work.mp4`
 
 ```text
-The creature moves its feather quill briskly across the small floating page, tiny light dots appear on the page, cloak hem sways softly.
+The dark pixel creature stays in place moving its glowing feather quill briskly across the floating page while tiny light dots appear and its cloak hem sways softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 52 · 完全体·书写者 Gravi Quill · 完成·开心（happy）
@@ -1078,9 +1078,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/quill/happy.mp4`
 
 ```text
-Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.
+The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 53 · 完全体·书写者 Gravi Quill · 报错（error）
@@ -1099,9 +1099,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/quill/error.mp4`
 
 ```text
-Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.
+The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 54 · 完全体·书写者 Gravi Quill · 睡觉（sleep）
@@ -1120,9 +1120,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/quill/sleep.mp4`
 
 ```text
-Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.
+The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 55 · 完全体·书写者 Gravi Quill · 被拖拽（drag）
@@ -1143,7 +1143,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature dangles and sways gently left and right, kicking its little feet (or wiggling ears), blinking in surprise.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 56 · 完全体·书写者 Gravi Quill · 待审批提醒（alert）
@@ -1164,7 +1164,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature waves eagerly and hops in place, the yellow pixel exclamation mark bounces up and down.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 57 · 完全体·书写者 Gravi Quill · 升级（levelup）
@@ -1185,7 +1185,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Clean classic RPG level-up animation: the chest gem shines brightly, a simple ring of golden and cyan pixel stars spirals upward around the creature, it strikes a proud pose, then returns to the starting pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 完全体·均衡型 Gravi Core · 动作
@@ -1206,9 +1206,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/core/idle.mp4`
 
 ```text
-Simple classic handheld game idle animation: the creature bobs gently up and down, blinks once, ears twitch slightly, tail sways softly.
+The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 59 · 完全体·均衡型 Gravi Core · 思考（think）
@@ -1227,9 +1227,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/core/think.mp4`
 
 ```text
-Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.
+The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 60 · 完全体·均衡型 Gravi Core · 工作（work）
@@ -1248,9 +1248,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/core/work.mp4`
 
 ```text
-Snappy retro pixel animation: the creature stays in place and taps quickly and rhythmically on the small floating pad, little pixel sparks pop up gently, ears bounce slightly with focus, feet stay completely inside the frame.
+The small dark pixel creature stays calmly in place, rapidly tapping the small dark pixel tablet in its hands while tiny cyan and yellow pixel sparks blink softly above the screen.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 61 · 完全体·均衡型 Gravi Core · 完成·开心（happy）
@@ -1269,9 +1269,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/core/happy.mp4`
 
 ```text
-Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.
+The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 62 · 完全体·均衡型 Gravi Core · 报错（error）
@@ -1290,9 +1290,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/core/error.mp4`
 
 ```text
-Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.
+The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 63 · 完全体·均衡型 Gravi Core · 睡觉（sleep）
@@ -1311,9 +1311,9 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 **② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/core/sleep.mp4`
 
 ```text
-Slow cozy virtual pet sleep animation: the creature gently breathes up and down, small pixel "Z" letters drift upward and fade one by one.
+The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 64 · 完全体·均衡型 Gravi Core · 被拖拽（drag）
@@ -1334,7 +1334,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature dangles and sways gently left and right, kicking its little feet (or wiggling ears), blinking in surprise.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 65 · 完全体·均衡型 Gravi Core · 待审批提醒（alert）
@@ -1355,7 +1355,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 The creature waves eagerly and hops in place, the yellow pixel exclamation mark bounces up and down.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 66 · 完全体·均衡型 Gravi Core · 升级（levelup）
@@ -1376,7 +1376,7 @@ BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gr
 ```text
 Clean classic RPG level-up animation: the chest gem shines brightly, a simple ring of golden and cyan pixel stars spirals upward around the creature, it strikes a proud pose, then returns to the starting pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. The last frame returns cleanly to the first frame pose for a seamless loop. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
 ### 进化过渡动画（成长期 → 完全体四分支）
@@ -1387,7 +1387,7 @@ CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The 
 ```text
 Classic digital monster evolution pixel animation: the Rookie-stage dark creature from the first frame raises its arms as its cyan chest gem blazes brightly, a clean swirling aura of white and cyan pixel light and rising golden pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and takes on its evolved shape, then the bright flash bursts outward into crisp pixel sparkles to reveal the exact evolved dark creature shown in the last frame, settling proudly into the last frame pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.
 ```
 
 ### 68 · 进化动画：成长期 Gravi Byte → 探险家 Gravi Voyager
@@ -1396,7 +1396,7 @@ CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The 
 ```text
 Classic digital monster evolution pixel animation: the Rookie-stage dark creature from the first frame raises its arms as its cyan chest gem blazes brightly, a clean swirling aura of white and cyan pixel light and rising golden pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and takes on its evolved shape, then the bright flash bursts outward into crisp pixel sparkles to reveal the exact evolved dark creature shown in the last frame, settling proudly into the last frame pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.
 ```
 
 ### 69 · 进化动画：成长期 Gravi Byte → 书写者 Gravi Quill
@@ -1405,7 +1405,7 @@ CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The 
 ```text
 Classic digital monster evolution pixel animation: the Rookie-stage dark creature from the first frame raises its arms as its cyan chest gem blazes brightly, a clean swirling aura of white and cyan pixel light and rising golden pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and takes on its evolved shape, then the bright flash bursts outward into crisp pixel sparkles to reveal the exact evolved dark creature shown in the last frame, settling proudly into the last frame pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.
 ```
 
 ### 70 · 进化动画：成长期 Gravi Byte → 均衡型 Gravi Core
@@ -1414,7 +1414,7 @@ CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The 
 ```text
 Classic digital monster evolution pixel animation: the Rookie-stage dark creature from the first frame raises its arms as its cyan chest gem blazes brightly, a clean swirling aura of white and cyan pixel light and rising golden pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and takes on its evolved shape, then the bright flash bursts outward into crisp pixel sparkles to reveal the exact evolved dark creature shown in the last frame, settling proudly into the last frame pose.
 
-CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
+Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames.
 ```
 
 ---
