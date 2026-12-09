@@ -179,6 +179,14 @@ function entryAction(formKey, actKey) {
   p()
 }
 
+function entryEvolve(fromZh, toZh, startPath, endPath, save, promptBody) {
+  const no = id()
+  p(`### ${no} · 进化动画：${fromZh} → ${toZh}`)
+  p(`- 类型：🎬 视频（无需新画首帧图）　首帧：\`${startPath}\`　尾帧：\`${endPath}\`　保存为：\`${save}\``)
+  p()
+  code(vid(promptBody, false))
+  p()
+}
 function entryEgg(actKey, zh, key, video, loop, endFrameNote) {
   const no = id()
   p(`### ${no} · 数码蛋 · ${zh}（${actKey}）`)
@@ -203,12 +211,12 @@ p('## 使用方法')
 p()
 p('1. **按编号顺序做**，每个代码块就是一次完整输入，点右上角复制 → 粘贴到 Flow。')
 p('2. 🖼️ = 图片生成；🎬 = 视频「首尾帧生成」。')
-p('3. 比例建议：`01` 选 **16:9**；`02–04` / `26–29` / `66–74` 选 **1:1**；所有动作的 **① 首帧图** 选 **16:9**（对齐 Veo 视频比例）。')
+p('3. 比例建议：`01` 选 **16:9**；`02–04` / `27–30` / `71–79` 选 **1:1**；所有动作的 **① 首帧图** 选 **16:9**（对齐视频比例）。')
 p('4. 「参考图」= 在 Flow 中点该图的 **添加到提示**（或输入框左边的 `+`）。')
 p('5. 每次生成多张（x4 / x2），挑**轮廓简洁、耳朵/眼睛/宝石/色板一致**的；跑偏就重来。')
 p('6. 后期处理脚本抽帧后会自动做最近邻缩放还原真像素分辨率（如 48×48 / 64×64），保持硬朗像素感。')
 p()
-p('**进度建议**：第一阶段（01–19）做完即可联调；第二、三阶段边开发边补。')
+p('**进度建议**：第一阶段（01–20，19 图 + 16 视频）做完即可联调；第二、三阶段边开发边补。')
 p()
 
 p('---')
@@ -242,6 +250,17 @@ for (const formKey of ['bit', 'byte']) {
   for (const a of BASIC) entryAction(formKey, a)
 }
 
+p('### 进化过渡动画（幼年期 → 成长期）')
+p()
+entryEvolve(
+  '幼年期 Gravi Bit',
+  '成长期 Gravi Byte',
+  'assets/keyframes/bit/idle.png',
+  'assets/keyframes/byte/idle.png',
+  'assets/video/bit/evolve.mp4',
+  'Classic digital monster evolution pixel animation: the tiny round baby dark creature from the first frame hops slightly as its cyan belly gem flares brightly, a clean swirling aura of white and cyan pixel light and rising pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and sprouts stubby arms, feet and a tail, then the bright flash pops outward into pixel sparkles to cleanly reveal the exact Rookie-stage dark creature shown in the last frame, landing proudly into the last frame pose.'
+)
+
 p('---')
 p()
 p('## 第二阶段 · 补全幼年期 / 成长期动作')
@@ -256,7 +275,7 @@ p('---')
 p()
 p('## 第三阶段 · 完全体进化分支')
 p()
-p('> 先把 4 个完全体的设定图（26–29）都做出来，确认简约像素风格统一后再做动作。')
+p('> 先把 4 个完全体的设定图（27–30）都做出来，确认简约像素风格统一后再做动作。')
 p()
 entryDesign('kernel', '工程师 Gravi Kernel', '`gravi_ref.png` + `byte.png`', 'assets/ref/kernel.png')
 entryDesign('voyager', '探险家 Gravi Voyager', '`gravi_ref.png` + `byte.png`', 'assets/ref/voyager.png')
@@ -266,6 +285,19 @@ for (const formKey of ['kernel', 'voyager', 'quill', 'core']) {
   p(`### ${FORMS[formKey].zh} · 动作`)
   p()
   for (const a of [...BASIC, ...EXTRA]) entryAction(formKey, a)
+}
+
+p('### 进化过渡动画（成长期 → 完全体四分支）')
+p()
+for (const [key, zh] of [['kernel', '工程师 Gravi Kernel'], ['voyager', '探险家 Gravi Voyager'], ['quill', '书写者 Gravi Quill'], ['core', '均衡型 Gravi Core']]) {
+  entryEvolve(
+    '成长期 Gravi Byte',
+    zh,
+    'assets/keyframes/byte/idle.png',
+    `assets/keyframes/${key}/idle.png`,
+    `assets/video/byte/evolve_${key}.mp4`,
+    'Classic digital monster evolution pixel animation: the Rookie-stage dark creature from the first frame raises its arms as its cyan chest gem blazes brightly, a clean swirling aura of white and cyan pixel light and rising golden pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and takes on its evolved shape, then the bright flash bursts outward into crisp pixel sparkles to reveal the exact evolved dark creature shown in the last frame, settling proudly into the last frame pose.'
+  )
 }
 
 p('---')
