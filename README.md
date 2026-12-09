@@ -16,8 +16,10 @@
 
 ```
 docs/            设计文档
-  art/prompts.md 首版形象提示词（Google Flow）
+  art/prompts.md       形象设定与提示词说明
+  art/flow-prompts.md  Flow 即拿即用提示词（自动生成）
 assets/          美术资源
+tools/art/       美术工具脚本（node tools/art/build-flow-prompts.mjs 重新生成提示词）
 ```
 
 ## 路线图
