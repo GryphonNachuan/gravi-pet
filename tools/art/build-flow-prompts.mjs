@@ -23,7 +23,7 @@ const COMP = {
 }
 const img = (body, comp = 'single', bg = BG_GREEN) => `${body}\n\n${STYLE}\n${COMP[comp]}\n${bg}`
 
-const CAMERA = (loop) => `CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame.${loop ? ' The last frame returns cleanly to the first frame pose for a seamless loop.' : ''} No text.`
+const CAMERA = (loop) => `CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip, with the entire character (ears, feet, tail, thought bubbles, smoke puffs and pads) completely inside the frame and generous green margin on all sides; never crop any part. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame.${loop ? ' The last frame returns cleanly to the first frame pose for a seamless loop.' : ''} No text.`
 const vid = (body, loop = true) => `${body}\n\n${CAMERA(loop)}`
 
 // ---------- forms ----------
@@ -73,15 +73,15 @@ const ACTIONS = {
     zh: '思考', loop: true,
     key: 'thinking pose, one small hand on its chin, eyes looking upward, a simple small pixel thought bubble with three dots above its head.',
     keyArmless: 'thinking pose, tilted slightly to one side, eyes looking upward, a simple small pixel thought bubble with three dots above its head.',
-    vid: 'Simple pixel animation: the creature taps its chin (or tilts slightly), eyes glance sideways, the three dots in the thought bubble appear one by one.',
-    vidArmless: 'Simple pixel animation: the little creature tilts gently left and right, ears wiggle, the three dots in the thought bubble appear one by one.',
+    vid: 'Simple pixel animation: the creature taps its chin (or tilts slightly) with small gentle motion, eyes glance sideways, the three dots in the thought bubble appear one by one while keeping the entire thought bubble and feet completely inside the frame.',
+    vidArmless: 'Simple pixel animation: the little round limbless creature tilts gently left and right, ears wiggle, the three dots in the thought bubble appear one by one while keeping the entire thought bubble completely inside the frame.',
   },
   work: {
     zh: '工作', loop: true,
     key: 'focused working pose, leaning forward tapping on a simple small dark pixel notepad/tablet floating in front of it, determined eyes, tiny yellow spark.',
     keyArmless: 'focused working pose, bouncing eagerly on a tiny dark pixel button/pad in front of it, determined eyes, tiny yellow spark.',
-    vid: 'Snappy retro pixel animation: the creature taps quickly and rhythmically on the small floating pad, little pixel sparks pop up gently, ears bounce with focus.',
-    vidArmless: 'Snappy retro pixel animation: the little creature hops quickly onto the tiny pad, little pixel sparks pop up on each hop.',
+    vid: 'Snappy retro pixel animation: the creature stays in place and taps quickly and rhythmically on the small floating pad, little pixel sparks pop up gently, ears bounce slightly with focus, feet stay completely inside the frame.',
+    vidArmless: 'Snappy retro pixel animation: the little round creature (STRICTLY no arms and no legs—keep its round limbless ball body throughout) makes small gentle bounces in place onto the tiny pad, little pixel sparks pop up on each bounce, keeping both ear tips and the entire pad well inside the frame.',
     byForm: {
       voyager: {
         key: 'scouting pose, holding its tiny spyglass up to one eye looking ahead, red pixel scarf fluttering gently, excited expression.',
@@ -97,13 +97,13 @@ const ACTIONS = {
     zh: '完成·开心', loop: false,
     key: 'happy victory pose, both arms raised up, joyful closed arc eyes, wide grin, a few crisp yellow pixel sparkles around it.',
     keyArmless: 'happy victory hop, stretched upward joyfully, closed arc eyes, wide grin, a few crisp yellow pixel sparkles around it.',
-    vid: 'Classic virtual pet happy animation: the creature hops up cheerfully, waves its arms (or spins once), tiny yellow pixel stars pop around it, then lands back to the starting pose.',
-    vidArmless: 'Classic virtual pet happy animation: the little creature bounces up joyfully, does a cute spin, tiny yellow pixel stars pop around it, then settles back.',
+    vid: 'Classic virtual pet happy animation: the creature makes a small cheerful hop in place (staying low enough that ear tips and feet never leave the frame), waves its arms happily, tiny yellow pixel stars pop around it, then lands back to the starting pose.',
+    vidArmless: 'Classic virtual pet happy animation: the little creature bounces up joyfully in place, does a cute spin, tiny yellow pixel stars pop around it, then settles back.',
   },
   error: {
     zh: '报错', loop: false,
     key: 'classic RPG dizzy pose, pixel spiral eyes, tilted slightly, a tiny pixel sweat drop and a small gray puff of smoke above its head.',
-    vid: 'Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a tiny gray smoke puff drifts upward, then it shakes its head and recovers.',
+    vid: 'Classic RPG confused animation: the creature wobbles side to side dizzily with spiral eyes, a small compact gray smoke puff drifts slightly upward (staying well inside the top of the frame), then it shakes its head and recovers with feet fully visible.',
   },
   sleep: {
     zh: '睡觉', loop: true,
@@ -161,27 +161,50 @@ function entryDesign(key, title, refNote, save, comp = 'single') {
   p()
 }
 
+// Videos flagged for redo during Stage 1 QA (16:9 padded keyframes already generated in assets/keyframes_16x9/)
+const REDO = {
+  'bit/think': '原视频右上角思考气泡被裁 → 改用 `assets/keyframes_16x9/bit/think.png` 作首尾帧',
+  'bit/work': '原视频底部按键被裁且跳起时长出手脚 → 改用 `assets/keyframes_16x9/bit/work.png` 作首尾帧，提示词已锁定无手脚',
+  'bit/error': '原视频头顶灰烟被裁 → 改用 `assets/keyframes_16x9/bit/error.png` 作首尾帧',
+  'byte/idle': '原视频双脚被裁 → 改用 `assets/keyframes_16x9/byte/idle.png` 作首尾帧',
+  'byte/think': '原视频头顶气泡与双脚被裁 → 改用 `assets/keyframes_16x9/byte/think.png` 作首尾帧',
+  'byte/work': '原视频双脚被裁 → 改用 `assets/keyframes_16x9/byte/work.png` 作首尾帧',
+  'byte/happy': '原视频起跳时耳朵与双脚出画 → 改用 `assets/keyframes_16x9/byte/happy.png` 作首尾帧，提示词已改为原地轻跳',
+  'byte/error': '原视频头顶灰烟与双脚被裁 → 改用 `assets/keyframes_16x9/byte/error.png` 作首尾帧',
+  'byte/sleep': '原视频底部轻微裁边 → 改用 `assets/keyframes_16x9/byte/sleep.png` 作首尾帧',
+  'bit/evolve': '原视频结尾变身成长期后双脚被裁 → 首帧用 `assets/keyframes_16x9/bit/idle.png`，尾帧用 `assets/keyframes_16x9/byte/idle.png`',
+}
+
 function entryAction(formKey, actKey) {
   const f = FORMS[formKey]; const a = ACTIONS[actKey]
   const over = a.byForm?.[formKey] ?? {}
   const keyText = over.key ?? (f.armless && a.keyArmless) ?? a.key
   const vidText = over.vid ?? (f.armless && a.vidArmless) ?? a.vid
   const no = id()
-  p(`### ${no} · ${f.zh} · ${a.zh}（${actKey}）`)
+  const redoNote = REDO[`${formKey}/${actKey}`]
+  p(`### ${no} · ${f.zh} · ${a.zh}（${actKey}）${redoNote ? ' 🔄【待重做视频】' : ''}`)
+  if (redoNote) {
+    p(`> 🔄 **重做说明**：${redoNote}（首帧图已通过，**无需重画**，只重出 ② 视频）`)
+  }
   p()
   p(`**① 首帧图** 🖼️　参考图：\`assets/ref/${f.ref}\`　保存为：\`assets/keyframes/${formKey}/${actKey}.png\``)
   p()
   code(img(`${f.form}, ${keyText}`))
   p()
-  p(`**② 动画** 🎬　首帧：① 的图　尾帧：${a.loop ? '**同一张图**（无缝循环）' : '同一张图（回到起始姿势）'}　保存为：\`assets/video/${formKey}/${actKey}.mp4\``)
+  const frameSrc = redoNote ? `\`assets/keyframes_16x9/${formKey}/${actKey}.png\`` : '① 的图'
+  p(`**② 动画** 🎬　首帧：${frameSrc}　尾帧：${redoNote ? '**同一张 16:9 补边图**' : (a.loop ? '**同一张图**（无缝循环）' : '同一张图（回到起始姿势）')}　保存为：\`assets/video/${formKey}/${actKey}.mp4\``)
   p()
   code(vid(vidText, true))
   p()
 }
 
-function entryEvolve(fromZh, toZh, startPath, endPath, save, promptBody) {
+function entryEvolve(fromZh, toZh, startPath, endPath, save, promptBody, redoKey) {
   const no = id()
-  p(`### ${no} · 进化动画：${fromZh} → ${toZh}`)
+  const redoNote = redoKey ? REDO[redoKey] : null
+  p(`### ${no} · 进化动画：${fromZh} → ${toZh}${redoNote ? ' 🔄【待重做视频】' : ''}`)
+  if (redoNote) {
+    p(`> 🔄 **重做说明**：${redoNote}`)
+  }
   p(`- 类型：🎬 视频（无需新画首帧图）　首帧：\`${startPath}\`　尾帧：\`${endPath}\`　保存为：\`${save}\``)
   p()
   code(vid(promptBody, false))
@@ -217,6 +240,23 @@ p('5. 每次生成多张（x4 / x2），挑**轮廓简洁、耳朵/眼睛/宝石
 p('6. 后期处理脚本抽帧后会自动做最近邻缩放还原真像素分辨率（如 48×48 / 64×64），保持硬朗像素感。')
 p()
 p('**进度建议**：第一阶段（01–20，19 图 + 16 视频）做完即可联调；第二、三阶段边开发边补。')
+p()
+p('## 🔄 第一阶段待重做清单（共 10 段视频，无需重画首帧图）')
+p()
+p('> 所有 19 张首帧图已全部通过；已自动生成 16:9 纯绿幕补边图放在 `assets/keyframes_16x9/`，直接上传到 Flow 视频模式的 **帧（首帧 + 尾帧）** 即可彻底避免上下裁切。')
+p()
+p('| 编号 | 目标视频 | 上传的首帧 / 尾帧（16:9 补边图） | 重做原因 |')
+p('|---|---|---|---|')
+p('| 09 | `assets/video/bit/think.mp4` | 首尾帧同用 `keyframes_16x9/bit/think.png` | 思考气泡顶部被裁 |')
+p('| 10 | `assets/video/bit/work.mp4` | 首尾帧同用 `keyframes_16x9/bit/work.png` | 底部按键被裁 + 跳起长出手脚（已改提示词锁定无手脚） |')
+p('| 12 | `assets/video/bit/error.mp4` | 首尾帧同用 `keyframes_16x9/bit/error.png` | 头顶灰烟被裁 |')
+p('| 14 | `assets/video/byte/idle.mp4` | 首尾帧同用 `keyframes_16x9/byte/idle.png` | 双脚被裁 |')
+p('| 15 | `assets/video/byte/think.mp4` | 首尾帧同用 `keyframes_16x9/byte/think.png` | 头顶气泡和双脚被裁 |')
+p('| 16 | `assets/video/byte/work.mp4` | 首尾帧同用 `keyframes_16x9/byte/work.png` | 双脚被裁 |')
+p('| 17 | `assets/video/byte/happy.mp4` | 首尾帧同用 `keyframes_16x9/byte/happy.png` | 起跳耳朵和双脚出画（已改提示词为原地轻跳） |')
+p('| 18 | `assets/video/byte/error.mp4` | 首尾帧同用 `keyframes_16x9/byte/error.png` | 头顶灰烟和双脚被裁 |')
+p('| 19 | `assets/video/byte/sleep.mp4` | 首尾帧同用 `keyframes_16x9/byte/sleep.png` | 底部轻微裁边 |')
+p('| 20 | `assets/video/bit/evolve.mp4` | 首帧 `keyframes_16x9/bit/idle.png` → 尾帧 `keyframes_16x9/byte/idle.png` | 变身成长期后双脚被裁 |')
 p()
 
 p('---')
@@ -255,10 +295,11 @@ p()
 entryEvolve(
   '幼年期 Gravi Bit',
   '成长期 Gravi Byte',
-  'assets/keyframes/bit/idle.png',
-  'assets/keyframes/byte/idle.png',
+  'assets/keyframes_16x9/bit/idle.png',
+  'assets/keyframes_16x9/byte/idle.png',
   'assets/video/bit/evolve.mp4',
-  'Classic digital monster evolution pixel animation: the tiny round baby dark creature from the first frame hops slightly as its cyan belly gem flares brightly, a clean swirling aura of white and cyan pixel light and rising pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and sprouts stubby arms, feet and a tail, then the bright flash pops outward into pixel sparkles to cleanly reveal the exact Rookie-stage dark creature shown in the last frame, landing proudly into the last frame pose.'
+  'Classic digital monster evolution pixel animation: the tiny round baby dark creature from the first frame hops slightly in place as its cyan belly gem flares brightly, a clean swirling aura of white and cyan pixel light and rising pixel stars wraps around it, turning its body into a glowing white pixel silhouette that grows taller and sprouts stubby arms, feet and a tail, then the bright flash pops outward into pixel sparkles to cleanly reveal the exact Rookie-stage dark creature shown in the last frame, landing proudly into the last frame pose with both ears and feet staying completely inside the frame.',
+  'bit/evolve'
 )
 
 p('---')
