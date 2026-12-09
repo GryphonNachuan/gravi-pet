@@ -125,10 +125,10 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：① 的图　尾帧：不设置　保存为：`assets/video/egg/hatch.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**08 的 ① 首帧图**（`assets/keyframes/bit/idle.png`，锁死破壳后的幼年期形象）　保存为：`assets/video/egg/hatch.mp4`
 
 ```text
-Classic virtual pet egg hatching animation: the egg wobbles, cracks open with a crisp white-cyan pixel flash, shell halves pop away, and the tiny round baby dark creature Gravi Bit pops out blinking curiously.
+Classic virtual pet egg hatching animation: the dark pixel egg from the first frame wobbles and trembles, its cyan crack flares into a crisp white-cyan pixel flash, the shell halves pop apart and vanish into tiny cyan pixel sparks, smoothly revealing the exact tiny round charcoal-navy baby creature with pointy ears, amber-gold eyes and cyan belly gem shown in the last frame, which hops once and blinks curiously as it settles cleanly into the last frame pose.
 
 CAMERA & SCENE: locked-off static camera, no zoom, no pan, no camera shake. The pixel art creature stays centered at the same size for the whole clip. Perfectly flat solid pure green #00FF00 background for the entire video, no shadow, no lighting change on the background, no new objects entering. Clean retro 2D pixel sprite animation (snappy 10-12fps classic handheld game motion, no 3D rotation, no blur). Keep the exact same minimalist character design, dark colors and pixel outlines as the first frame. No text.
 ```

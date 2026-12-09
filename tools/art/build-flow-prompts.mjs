@@ -179,7 +179,7 @@ function entryAction(formKey, actKey) {
   p()
 }
 
-function entryEgg(actKey, zh, key, video, loop) {
+function entryEgg(actKey, zh, key, video, loop, endFrameNote) {
   const no = id()
   p(`### ${no} · 数码蛋 · ${zh}（${actKey}）`)
   p()
@@ -187,7 +187,8 @@ function entryEgg(actKey, zh, key, video, loop) {
   p()
   code(img(key))
   p()
-  p(`**② 动画** 🎬　首帧：① 的图　尾帧：${loop ? '**同一张图**（无缝循环）' : '不设置'}　保存为：\`assets/video/egg/${actKey}.mp4\``)
+  const tail = endFrameNote ?? (loop ? '**同一张图**（无缝循环）' : '不设置')
+  p(`**② 动画** 🎬　首帧：① 的图　尾帧：${tail}　保存为：\`assets/video/egg/${actKey}.mp4\``)
   p()
   code(video.replace('{CAM}', CAMERA(loop)))
   p()
@@ -231,7 +232,9 @@ entryEgg('wobble', '活动时晃动',
   'Simple classic virtual pet animation: the egg rocks side to side three times energetically, the tiny crack flickers softly.\n\n{CAM}', true)
 entryEgg('hatch', '孵化',
   'The minimalist dark pixel monster egg from the reference image, hovering upright, center crack glowing bright cyan, top shell starting to pop open.',
-  'Classic virtual pet egg hatching animation: the egg wobbles, cracks open with a crisp white-cyan pixel flash, shell halves pop away, and the tiny round baby dark creature Gravi Bit pops out blinking curiously.\n\n{CAM}', false)
+  'Classic virtual pet egg hatching animation: the dark pixel egg from the first frame wobbles and trembles, its cyan crack flares into a crisp white-cyan pixel flash, the shell halves pop apart and vanish into tiny cyan pixel sparks, smoothly revealing the exact tiny round charcoal-navy baby creature with pointy ears, amber-gold eyes and cyan belly gem shown in the last frame, which hops once and blinks curiously as it settles cleanly into the last frame pose.\n\n{CAM}',
+  false,
+  '**08 的 ① 首帧图**（`assets/keyframes/bit/idle.png`，锁死破壳后的幼年期形象）')
 
 for (const formKey of ['bit', 'byte']) {
   p(`### ${FORMS[formKey].zh} · 基础动作`)
