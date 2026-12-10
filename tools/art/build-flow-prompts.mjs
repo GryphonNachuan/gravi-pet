@@ -162,19 +162,8 @@ function entryDesign(key, title, refNote, save, comp = 'single') {
   p()
 }
 
-// Videos flagged for redo during Stage 1 QA (16:9 padded keyframes already generated in assets/keyframes_16x9/)
-const REDO = {
-  'bit/think': '原视频右上角思考气泡被裁 → 改用 `assets/keyframes_16x9/bit/think.png` 作首尾帧',
-  'bit/work': '原视频底部按键被裁且跳起时长出手脚 → 改用 `assets/keyframes_16x9/bit/work.png` 作首尾帧，提示词已锁定无手脚',
-  'bit/error': '原视频头顶灰烟被裁 → 改用 `assets/keyframes_16x9/bit/error.png` 作首尾帧',
-  'byte/idle': '原视频双脚被裁 → 改用 `assets/keyframes_16x9/byte/idle.png` 作首尾帧',
-  'byte/think': '原视频头顶气泡与双脚被裁 → 改用 `assets/keyframes_16x9/byte/think.png` 作首尾帧',
-  'byte/work': '原视频双脚被裁 → 改用 `assets/keyframes_16x9/byte/work.png` 作首尾帧',
-  'byte/happy': '原视频起跳时耳朵与双脚出画 → 改用 `assets/keyframes_16x9/byte/happy.png` 作首尾帧，提示词已改为原地轻跳',
-  'byte/error': '原视频头顶灰烟与双脚被裁 → 改用 `assets/keyframes_16x9/byte/error.png` 作首尾帧',
-  'byte/sleep': '原视频底部轻微裁边 → 改用 `assets/keyframes_16x9/byte/sleep.png` 作首尾帧',
-  'bit/evolve': '原视频结尾变身成长期后双脚被裁 → 首帧用 `assets/keyframes_16x9/bit/idle.png`，尾帧用 `assets/keyframes_16x9/byte/idle.png`',
-}
+// All Stage 1 (01-20) assets verified!
+const REDO = {}
 
 function entryAction(formKey, actKey) {
   const f = FORMS[formKey]; const a = ACTIONS[actKey]
@@ -240,24 +229,7 @@ p('4. 「参考图」= 在 Flow 中点该图的 **添加到提示**（或输入�
 p('5. 每次生成多张（x4 / x2），挑**轮廓简洁、耳朵/眼睛/宝石/色板一致**的；跑偏就重来。')
 p('6. 后期处理脚本抽帧后会自动做最近邻缩放还原真像素分辨率（如 48×48 / 64×64），保持硬朗像素感。')
 p()
-p('**进度建议**：第一阶段（01–20，19 图 + 16 视频）做完即可联调；第二、三阶段边开发边补。')
-p()
-p('## 🔄 第一阶段待重做清单（共 10 段视频，无需重画首帧图）')
-p()
-p('> ⚠️ **关键操作**：重做时**绝对不要**直接选 Flow 里原来的 1:1 图（1:1 图塞进 16:9 视频一定会被 Flow 强行裁掉上下！）。请点击 Flow 输入框的 `+` → **从本地上传 `assets/keyframes_16x9/` 里已补好 16:9 纯绿边的 PNG** 作为首帧和尾帧！')
-p()
-p('| 编号 | 目标视频 | 上传的首帧 / 尾帧（16:9 补边图） | 重做原因 |')
-p('|---|---|---|---|')
-p('| 09 | `assets/video/bit/think.mp4` | 首尾帧同用 `keyframes_16x9/bit/think.png` | 思考气泡顶部被裁 |')
-p('| 10 | `assets/video/bit/work.mp4` | 首尾帧同用 `keyframes_16x9/bit/work.png` | 底部按键被裁 + 跳起长出手脚（已改提示词锁定无手脚） |')
-p('| 12 | `assets/video/bit/error.mp4` | 首尾帧同用 `keyframes_16x9/bit/error.png` | 头顶灰烟被裁 |')
-p('| 14 | `assets/video/byte/idle.mp4` | 首尾帧同用 `keyframes_16x9/byte/idle.png` | 双脚被裁 |')
-p('| 15 | `assets/video/byte/think.mp4` | 首尾帧同用 `keyframes_16x9/byte/think.png` | 头顶气泡和双脚被裁 |')
-p('| 16 | `assets/video/byte/work.mp4` | 首尾帧同用 `keyframes_16x9/byte/work.png` | 双脚被裁 |')
-p('| 17 | `assets/video/byte/happy.mp4` | 首尾帧同用 `keyframes_16x9/byte/happy.png` | 起跳耳朵和双脚出画（已改提示词为原地轻跳） |')
-p('| 18 | `assets/video/byte/error.mp4` | 首尾帧同用 `keyframes_16x9/byte/error.png` | 头顶灰烟和双脚被裁 |')
-p('| 19 | `assets/video/byte/sleep.mp4` | 首尾帧同用 `keyframes_16x9/byte/sleep.png` | 底部轻微裁边 |')
-p('| 20 | `assets/video/bit/evolve.mp4` | 首帧 `keyframes_16x9/bit/idle.png` → 尾帧 `keyframes_16x9/byte/idle.png` | 变身成长期后双脚被裁 |')
+p('**进度建议**：第一阶段（01–20，19 图 + 16 视频）已全部验收完成 ✅；第二、三阶段边开发边补。')
 p()
 
 p('---')

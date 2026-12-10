@@ -12,24 +12,7 @@
 5. 每次生成多张（x4 / x2），挑**轮廓简洁、耳朵/眼睛/宝石/色板一致**的；跑偏就重来。
 6. 后期处理脚本抽帧后会自动做最近邻缩放还原真像素分辨率（如 48×48 / 64×64），保持硬朗像素感。
 
-**进度建议**：第一阶段（01–20，19 图 + 16 视频）做完即可联调；第二、三阶段边开发边补。
-
-## 🔄 第一阶段待重做清单（共 10 段视频，无需重画首帧图）
-
-> ⚠️ **关键操作**：重做时**绝对不要**直接选 Flow 里原来的 1:1 图（1:1 图塞进 16:9 视频一定会被 Flow 强行裁掉上下！）。请点击 Flow 输入框的 `+` → **从本地上传 `assets/keyframes_16x9/` 里已补好 16:9 纯绿边的 PNG** 作为首帧和尾帧！
-
-| 编号 | 目标视频 | 上传的首帧 / 尾帧（16:9 补边图） | 重做原因 |
-|---|---|---|---|
-| 09 | `assets/video/bit/think.mp4` | 首尾帧同用 `keyframes_16x9/bit/think.png` | 思考气泡顶部被裁 |
-| 10 | `assets/video/bit/work.mp4` | 首尾帧同用 `keyframes_16x9/bit/work.png` | 底部按键被裁 + 跳起长出手脚（已改提示词锁定无手脚） |
-| 12 | `assets/video/bit/error.mp4` | 首尾帧同用 `keyframes_16x9/bit/error.png` | 头顶灰烟被裁 |
-| 14 | `assets/video/byte/idle.mp4` | 首尾帧同用 `keyframes_16x9/byte/idle.png` | 双脚被裁 |
-| 15 | `assets/video/byte/think.mp4` | 首尾帧同用 `keyframes_16x9/byte/think.png` | 头顶气泡和双脚被裁 |
-| 16 | `assets/video/byte/work.mp4` | 首尾帧同用 `keyframes_16x9/byte/work.png` | 双脚被裁 |
-| 17 | `assets/video/byte/happy.mp4` | 首尾帧同用 `keyframes_16x9/byte/happy.png` | 起跳耳朵和双脚出画（已改提示词为原地轻跳） |
-| 18 | `assets/video/byte/error.mp4` | 首尾帧同用 `keyframes_16x9/byte/error.png` | 头顶灰烟和双脚被裁 |
-| 19 | `assets/video/byte/sleep.mp4` | 首尾帧同用 `keyframes_16x9/byte/sleep.png` | 底部轻微裁边 |
-| 20 | `assets/video/bit/evolve.mp4` | 首帧 `keyframes_16x9/bit/idle.png` → 尾帧 `keyframes_16x9/byte/idle.png` | 变身成长期后双脚被裁 |
+**进度建议**：第一阶段（01–20，19 图 + 16 视频）已全部验收完成 ✅；第二、三阶段边开发边补。
 
 ---
 
@@ -173,8 +156,7 @@ The small dark pixel creature hovers calmly in place, bobbing up and down by a f
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 09 · 幼年期 Gravi Bit · 思考（think） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频右上角思考气泡被裁 → 改用 `assets/keyframes_16x9/bit/think.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 09 · 幼年期 Gravi Bit · 思考（think）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/bit.png`　保存为：`assets/keyframes/bit/think.png`
 
@@ -187,7 +169,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/bit/think.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/bit/think.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/bit/think.mp4`
 
 ```text
 The small round floating pixel creature tilts gently left and right in place while its golden eyes glance upward and the three pixel dots inside the white thought bubble blink on one by one.
@@ -195,8 +177,7 @@ The small round floating pixel creature tilts gently left and right in place whi
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 10 · 幼年期 Gravi Bit · 工作（work） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频底部按键被裁且跳起时长出手脚 → 改用 `assets/keyframes_16x9/bit/work.png` 作首尾帧，提示词已锁定无手脚（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 10 · 幼年期 Gravi Bit · 工作（work）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/bit.png`　保存为：`assets/keyframes/bit/work.png`
 
@@ -209,7 +190,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/bit/work.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/bit/work.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/bit/work.mp4`
 
 ```text
 The small round floating pixel creature squishes and bounces gently up and down in place onto the small dark button directly beneath it, with tiny yellow pixel sparks blinking beside the button on each bounce.
@@ -238,8 +219,7 @@ The small round floating pixel creature bounces gently in place with joyful clos
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 12 · 幼年期 Gravi Bit · 报错（error） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频头顶灰烟被裁 → 改用 `assets/keyframes_16x9/bit/error.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 12 · 幼年期 Gravi Bit · 报错（error）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/bit.png`　保存为：`assets/keyframes/bit/error.png`
 
@@ -252,7 +232,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/bit/error.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/bit/error.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/bit/error.mp4`
 
 ```text
 The small round floating pixel creature shivers and sways gently left and right in place, its golden spiral eyes slowly rotating while the tiny blue sweat drop and small gray pixel cloud above its head pulse softly.
@@ -283,8 +263,7 @@ Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdro
 
 ### 成长期 Gravi Byte · 基础动作
 
-### 14 · 成长期 Gravi Byte · 待机（idle） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频双脚被裁 → 改用 `assets/keyframes_16x9/byte/idle.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 14 · 成长期 Gravi Byte · 待机（idle）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/byte.png`　保存为：`assets/keyframes/byte/idle.png`
 
@@ -297,7 +276,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/idle.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/idle.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/byte/idle.mp4`
 
 ```text
 The small dark pixel creature hovers calmly in place, bobbing up and down by a few pixels, blinking its golden eyes once, with its tail wagging gently and the tiny yellow star twinkling.
@@ -305,8 +284,7 @@ The small dark pixel creature hovers calmly in place, bobbing up and down by a f
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 15 · 成长期 Gravi Byte · 思考（think） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频头顶气泡与双脚被裁 → 改用 `assets/keyframes_16x9/byte/think.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 15 · 成长期 Gravi Byte · 思考（think）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/byte.png`　保存为：`assets/keyframes/byte/think.png`
 
@@ -319,7 +297,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/think.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/think.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/byte/think.mp4`
 
 ```text
 The small dark pixel creature stays calmly in place, gently tapping its chin while its golden eyes look up, and the three pixel dots inside the white thought bubble light up one by one.
@@ -327,8 +305,7 @@ The small dark pixel creature stays calmly in place, gently tapping its chin whi
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 16 · 成长期 Gravi Byte · 工作（work） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频双脚被裁 → 改用 `assets/keyframes_16x9/byte/work.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 16 · 成长期 Gravi Byte · 工作（work）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/byte.png`　保存为：`assets/keyframes/byte/work.png`
 
@@ -341,7 +318,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/work.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/work.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/byte/work.mp4`
 
 ```text
 The small dark pixel creature stays calmly in place, rapidly tapping the small dark pixel tablet in its hands while tiny cyan and yellow pixel sparks blink softly above the screen.
@@ -349,8 +326,7 @@ The small dark pixel creature stays calmly in place, rapidly tapping the small d
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 17 · 成长期 Gravi Byte · 完成·开心（happy） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频起跳时耳朵与双脚出画 → 改用 `assets/keyframes_16x9/byte/happy.png` 作首尾帧，提示词已改为原地轻跳（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 17 · 成长期 Gravi Byte · 完成·开心（happy）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/byte.png`　保存为：`assets/keyframes/byte/happy.png`
 
@@ -363,7 +339,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/happy.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/happy.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/byte/happy.mp4`
 
 ```text
 The small dark pixel creature cheers in place with a small gentle bounce, waving both raised arms cheerfully while the golden pixel sparkles around it twinkle brightly.
@@ -371,8 +347,7 @@ The small dark pixel creature cheers in place with a small gentle bounce, waving
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 18 · 成长期 Gravi Byte · 报错（error） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频头顶灰烟与双脚被裁 → 改用 `assets/keyframes_16x9/byte/error.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 18 · 成长期 Gravi Byte · 报错（error）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/byte.png`　保存为：`assets/keyframes/byte/error.png`
 
@@ -385,7 +360,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/error.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/error.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：同一张图（回到起始姿势）　保存为：`assets/video/byte/error.mp4`
 
 ```text
 The small dark pixel creature sways dizzily from side to side in place, its golden spiral eyes spinning slowly while the small sweat drop and gray pixel smoke puff above its head wiggle gently.
@@ -393,8 +368,7 @@ The small dark pixel creature sways dizzily from side to side in place, its gold
 Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdrop throughout. Subtle snappy 2D pixel-art sprite motion in place, preserving the exact character shape, outline and colors from the first and last frames. Seamless loop returning smoothly to the starting pose.
 ```
 
-### 19 · 成长期 Gravi Byte · 睡觉（sleep） 🔄【待重做视频】
-> 🔄 **重做说明**：原视频底部轻微裁边 → 改用 `assets/keyframes_16x9/byte/sleep.png` 作首尾帧（首帧图已通过，**无需重画**，只重出 ② 视频）
+### 19 · 成长期 Gravi Byte · 睡觉（sleep）
 
 **① 首帧图** 🖼️　参考图：`assets/ref/byte.png`　保存为：`assets/keyframes/byte/sleep.png`
 
@@ -407,7 +381,7 @@ COMPOSITION: single minimalist pixel art creature sprite, full body, centered, 3
 BACKGROUND: perfectly flat solid pure green chroma key background #00FF00, no gradient, no floor, no cast shadow, no reflections, no grid lines, no UI, no text, no watermark, no border.
 ```
 
-**② 动画** 🎬　首帧：`assets/keyframes_16x9/byte/sleep.png`　尾帧：**同一张 16:9 补边图**　保存为：`assets/video/byte/sleep.mp4`
+**② 动画** 🎬　首帧：① 的图　尾帧：**同一张图**（无缝循环）　保存为：`assets/video/byte/sleep.mp4`
 
 ```text
 The resting dark pixel creature breathes slowly and peacefully in place, its chest rising and falling gently while the pixel Z letters float slightly upward and fade softly.
@@ -417,8 +391,7 @@ Static locked camera, fixed framing, flat solid #00FF00 chroma-key green backdro
 
 ### 进化过渡动画（幼年期 → 成长期）
 
-### 20 · 进化动画：幼年期 Gravi Bit → 成长期 Gravi Byte 🔄【待重做视频】
-> 🔄 **重做说明**：原视频结尾变身成长期后双脚被裁 → 首帧用 `assets/keyframes_16x9/bit/idle.png`，尾帧用 `assets/keyframes_16x9/byte/idle.png`
+### 20 · 进化动画：幼年期 Gravi Bit → 成长期 Gravi Byte
 - 类型：🎬 视频（无需新画首帧图）　首帧：`assets/keyframes_16x9/bit/idle.png`　尾帧：`assets/keyframes_16x9/byte/idle.png`　保存为：`assets/video/bit/evolve.mp4`
 
 ```text

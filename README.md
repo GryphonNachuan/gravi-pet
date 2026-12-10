@@ -15,17 +15,19 @@
 ## 目录
 
 ```
-docs/            设计文档
+docs/
+  DEVELOPMENT.md       完整开发文档（架构、管线、协议、里程碑）
   art/prompts.md       形象设定与提示词说明
   art/flow-prompts.md  Flow 即拿即用提示词（自动生成）
-assets/          美术资源
-tools/art/       美术工具脚本（node tools/art/build-flow-prompts.mjs 重新生成提示词）
+assets/                美术资源（阶段 1 已齐备：19 图 + 16 视频）
+tools/art/             美术工具脚本（提示词生成 & 精灵图打包）
 ```
 
 ## 路线图
 
-- [ ] M1 Antigravity 日志解析 + 经验/等级计算
-- [ ] M2 Electron 透明桌宠窗口 + 占位动画
-- [ ] M3 Hooks 实时事件 + 完成/审批提醒
-- [ ] M4 正式美术接入 + 进化系统
-- [ ] M5 Claude Code / Codex 适配器
+- [ ] M0 美术精灵管线（16 段绿幕视频 → 透明像素精灵图 + 预览页）
+- [ ] M1 Electron + Vue 3 透明桌宠浮层 + 点击穿透 + 拖拽 + 动画渲染
+- [ ] M2 Antigravity 日志增量解析 + 经验/等级/进化系统 + 状态统计面板
+- [ ] M3 Hooks 实时联动 + 完成/审批提醒 + 孵化/进化演出
+- [ ] M4 系统托盘 + 首次引导 + Windows 安装包打包
+- [ ] M5 完全体美术 + Claude Code / Codex 适配器
