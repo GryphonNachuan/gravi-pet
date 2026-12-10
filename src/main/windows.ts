@@ -98,3 +98,29 @@ export function createPetWindow(): BrowserWindow {
 
   return win
 }
+
+export function createDashboardWindow(): BrowserWindow {
+  const win = new BrowserWindow({
+    width: 600,
+    height: 680,
+    minWidth: 520,
+    minHeight: 560,
+    title: 'Gravi Pet · 状态与成长面板',
+    backgroundColor: '#131522',
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: join(__dirname, '../preload/index.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: false,
+    },
+  })
+
+  if (process.env.ELECTRON_RENDERER_URL) {
+    win.loadURL(`${process.env.ELECTRON_RENDERER_URL}/dashboard.html`)
+  } else {
+    win.loadFile(join(__dirname, '../renderer/dashboard.html'))
+  }
+
+  return win
+}

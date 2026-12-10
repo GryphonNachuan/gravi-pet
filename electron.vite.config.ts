@@ -22,6 +22,14 @@ export default defineConfig({
   renderer: {
     root: resolve('src/renderer'),
     publicDir: resolve('src/renderer/public'),
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve('src/renderer/index.html'),
+          dashboard: resolve('src/renderer/dashboard.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@shared': resolve('src/shared'),

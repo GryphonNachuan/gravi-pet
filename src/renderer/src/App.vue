@@ -1,14 +1,25 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import type { PetAnim, PetCommand, PetFacing, PetForm, SpriteEntry, SpriteManifest } from '@shared/types'
+import type {
+  PetAnim,
+  PetCommand,
+  PetFacing,
+  PetForm,
+  PetSnapshot,
+  SpriteEntry,
+  SpriteManifest,
+} from '@shared/types'
 import { nextFormAfterTransition, resolveAnim, type LogicalAction } from '@shared/fsm'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
-const form = ref<PetForm>('byte')
+const evoBadgeRef = ref<HTMLButtonElement | null>(null)
+const form = ref<PetForm>('egg')
 const anim = ref<PetAnim>('idle')
 const facing = ref<PetFacing>('left')
+const snapshot = ref<PetSnapshot | null>(null)
 const bubbleText = ref<string>('')
 const bubbleVisible = ref<boolean>(false)
+const bubbleHighlight = ref<boolean>(false)
 
 let manifest: SpriteManifest | null = null
 const imageCache = new Map<string, HTMLImageElement>()
@@ -19,6 +30,7 @@ let lastTick = 0
 let rafId = 0
 let bubbleTimer: ReturnType<typeof setTimeout> | null = null
 let unsubscribeCmd: (() => void) | null = null
+let unsubscribeSnap: (() => void) | null = null
 
 // Pointer / drag / click-through state
 let isDragging = false
@@ -26,9 +38,11 @@ let lastScreenX = 0
 let lastScreenY = 0
 let dragDistance = 0
 let lastIgnoreState: boolean | null = null
+let lastClickTime = 0
 
-function showBubble(text: string, durationMs = 2400): void {
+function showBubble(text: string, durationMs = 2400, highlight = false): void {
   bubbleText.value = text
+  bubbleHighlight.value = highlight
   bubbleVisible.value = true
   if (bubbleTimer) clearTimeout(bubbleTimer)
   bubbleTimer = setTimeout(() => {
@@ -64,13 +78,19 @@ function triggerAction(action: LogicalAction): void {
   playAnim(resolved)
 }
 
+function handleSnapshot(snap: PetSnapshot): void {
+  snapshot.value = snap
+  if (anim.value !== 'hatch' && anim.value !== 'evolve') {
+    form.value = snap.form
+  }
+}
+
 function handleCommand(cmd: PetCommand): void {
   switch (cmd.type) {
     case 'set-form':
       if (cmd.form) {
         form.value = cmd.form
         playAnim('idle')
-        showBubble(`切换形态：${cmd.form}`)
       }
       break
     case 'set-anim':
@@ -86,17 +106,30 @@ function handleCommand(cmd: PetCommand): void {
     case 'play-hatch':
       form.value = 'egg'
       playAnim('hatch')
-      showBubble('🥚 正在孵化...', 3200)
+      showBubble('🥚 正在孵化...', 3200, true)
       break
     case 'play-evolve':
       form.value = 'bit'
       playAnim('evolve')
-      showBubble('✨ 进化之光！', 3200)
+      showBubble('✨ 进化之光！', 3200, true)
+      break
+    case 'xp-gain':
+      if (cmd.text) showBubble(cmd.text, 2600, true)
+      if (anim.value === 'idle' || anim.value === 'sleep') {
+        triggerAction('happy')
+      }
       break
     case 'toast':
-      if (cmd.text) showBubble(cmd.text)
+      if (cmd.text) showBubble(cmd.text, 2800)
       break
   }
+}
+
+function hitTestEvoBadge(clientX: number, clientY: number): boolean {
+  const el = evoBadgeRef.value
+  if (!el) return false
+  const rect = el.getBoundingClientRect()
+  return clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom
 }
 
 function hitTestCanvas(clientX: number, clientY: number): boolean {
@@ -110,7 +143,6 @@ function hitTestCanvas(clientX: number, clientY: number): boolean {
   if (!ctx) return false
   const cx = Math.floor(((clientX - rect.left) / rect.width) * canvas.width)
   const cy = Math.floor(((clientY - rect.top) / rect.height) * canvas.height)
-  // Check a small 7x7 neighborhood so clicking thin outlines feels responsive
   const r = 3
   const sx = Math.max(0, cx - r)
   const sy = Math.max(0, cy - r)
@@ -122,6 +154,10 @@ function hitTestCanvas(clientX: number, clientY: number): boolean {
     if (pixels[i] > 20) return true
   }
   return false
+}
+
+function isOverInteractive(clientX: number, clientY: number): boolean {
+  return hitTestEvoBadge(clientX, clientY) || hitTestCanvas(clientX, clientY)
 }
 
 function onPointerMove(e: PointerEvent): void {
@@ -136,12 +172,12 @@ function onPointerMove(e: PointerEvent): void {
     }
     return
   }
-  const overPet = hitTestCanvas(e.clientX, e.clientY)
-  setIgnoreMouse(!overPet)
+  setIgnoreMouse(!isOverInteractive(e.clientX, e.clientY))
 }
 
 function onPointerDown(e: PointerEvent): void {
   if (e.button !== 0) return
+  if (hitTestEvoBadge(e.clientX, e.clientY)) return
   if (!hitTestCanvas(e.clientX, e.clientY)) return
   isDragging = true
   dragDistance = 0
@@ -156,21 +192,34 @@ function onPointerUp(e: PointerEvent): void {
   isDragging = false
   window.graviApi?.dragEnd()
   if (dragDistance < 5) {
-    // Short click = poke pet
-    if (anim.value !== 'hatch' && anim.value !== 'evolve') {
-      triggerAction('happy')
-      const lines = ['✨ 干劲满满！', '🐾 戳到我啦~', '⚡ 准备吃 Token！']
-      showBubble(lines[Math.floor(Math.random() * lines.length)], 1800)
+    const now = Date.now()
+    if (now - lastClickTime < 320) {
+      // Double click -> open dashboard
+      window.graviApi?.openDashboard()
+      lastClickTime = 0
+    } else {
+      lastClickTime = now
+      if (anim.value !== 'hatch' && anim.value !== 'evolve') {
+        triggerAction('happy')
+        const snap = snapshot.value
+        const msg = snap
+          ? `Lv.${snap.level} · 今日 +${snap.today.xp.toLocaleString()} XP`
+          : '✨ 干劲满满！'
+        showBubble(msg, 2000)
+      }
     }
   }
-  const overPet = hitTestCanvas(e.clientX, e.clientY)
-  setIgnoreMouse(!overPet)
+  setIgnoreMouse(!isOverInteractive(e.clientX, e.clientY))
 }
 
 function onContextMenu(e: MouseEvent): void {
   e.preventDefault()
-  if (!hitTestCanvas(e.clientX, e.clientY)) return
+  if (!isOverInteractive(e.clientX, e.clientY)) return
   window.graviApi?.openContextMenu({ form: form.value, anim: anim.value })
+}
+
+function onClickEvolution(): void {
+  window.graviApi?.triggerEvolution()
 }
 
 function tick(now: number): void {
@@ -190,14 +239,15 @@ function tick(now: number): void {
       } else if (entry.loop) {
         frameIndex = 0
       } else {
-        // Non-looping animation finished
         const evolvedTo = nextFormAfterTransition(form.value, anim.value)
         if (evolvedTo) {
           form.value = evolvedTo
           playAnim('idle')
+          window.graviApi?.completeEvolution(evolvedTo)
           showBubble(
             evolvedTo === 'bit' ? '🎉 破壳啦！Gravi Bit' : '⚡ 进化成功！Gravi Byte',
-            2800
+            3000,
+            true
           )
         } else {
           playAnim('idle')
@@ -249,14 +299,20 @@ async function loadSprites(): Promise<void> {
 onMounted(async () => {
   await loadSprites()
   unsubscribeCmd = window.graviApi?.onCommand(handleCommand) ?? null
+  unsubscribeSnap = window.graviApi?.onSnapshot(handleSnapshot) ?? null
+  const snap = await window.graviApi?.getSnapshot()
+  if (snap) {
+    handleSnapshot(snap)
+    showBubble(`👾 Lv.${snap.level} · 双击打开面板`, 3200)
+  }
   lastTick = performance.now()
   rafId = requestAnimationFrame(tick)
-  showBubble('👾 Gravi 已就绪！右键可调试', 3200)
 })
 
 onUnmounted(() => {
   cancelAnimationFrame(rafId)
   unsubscribeCmd?.()
+  unsubscribeSnap?.()
   if (bubbleTimer) clearTimeout(bubbleTimer)
 })
 </script>
@@ -270,9 +326,25 @@ onUnmounted(() => {
     @pointercancel="onPointerUp"
     @contextmenu="onContextMenu"
   >
+    <button
+      v-if="snapshot?.pendingEvolution && anim !== 'hatch' && anim !== 'evolve'"
+      ref="evoBadgeRef"
+      class="evo-badge"
+      @click.stop="onClickEvolution"
+    >
+      {{ snapshot.pendingEvolution === 'bit' ? '🥚 点击孵化！' : '✨ 点击进化！' }}
+    </button>
+
     <transition name="pop">
-      <div v-if="bubbleVisible" class="bubble">{{ bubbleText }}</div>
+      <div
+        v-if="bubbleVisible && !(snapshot?.pendingEvolution && anim !== 'hatch' && anim !== 'evolve')"
+        class="bubble"
+        :class="{ highlight: bubbleHighlight }"
+      >
+        {{ bubbleText }}
+      </div>
     </transition>
+
     <canvas ref="canvasRef" class="pet-canvas" width="128" height="128" />
   </div>
 </template>
@@ -318,7 +390,7 @@ body,
 .bubble {
   position: absolute;
   top: 12px;
-  max-width: 196px;
+  max-width: 204px;
   padding: 5px 10px;
   border-radius: 10px;
   background: rgba(18, 21, 36, 0.92);
@@ -332,6 +404,33 @@ body,
   text-overflow: ellipsis;
   pointer-events: none;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.bubble.highlight {
+  border-color: #45e3ff;
+  color: #79f2ff;
+  font-weight: 600;
+}
+
+.evo-badge {
+  position: absolute;
+  top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffb830, #ff8c1a);
+  border: 1px solid #ffe49e;
+  color: #151624;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 184, 48, 0.6);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.04); }
 }
 
 .pop-enter-active,
