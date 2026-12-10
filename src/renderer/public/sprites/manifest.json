@@ -1,0 +1,136 @@
+{
+  "egg": {
+    "hatch": {
+      "src": "sprites/egg/hatch.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "idle": {
+      "src": "sprites/egg/idle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 29,
+      "fps": 10,
+      "loop": true
+    },
+    "wobble": {
+      "src": "sprites/egg/wobble.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 24,
+      "fps": 10,
+      "loop": true
+    }
+  },
+  "bit": {
+    "error": {
+      "src": "sprites/bit/error.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "evolve": {
+      "src": "sprites/bit/evolve.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "happy": {
+      "src": "sprites/bit/happy.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 29,
+      "fps": 10,
+      "loop": false
+    },
+    "idle": {
+      "src": "sprites/bit/idle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 25,
+      "fps": 10,
+      "loop": true
+    },
+    "sleep": {
+      "src": "sprites/bit/sleep.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "think": {
+      "src": "sprites/bit/think.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "work": {
+      "src": "sprites/bit/work.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    }
+  },
+  "byte": {
+    "error": {
+      "src": "sprites/byte/error.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "happy": {
+      "src": "sprites/byte/happy.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "idle": {
+      "src": "sprites/byte/idle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "sleep": {
+      "src": "sprites/byte/sleep.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "think": {
+      "src": "sprites/byte/think.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "work": {
+      "src": "sprites/byte/work.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

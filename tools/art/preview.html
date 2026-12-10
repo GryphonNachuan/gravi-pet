@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Gravi Pet · M0 精灵图验收预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #141722; color: #e5e9f5; padding: 20px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 18px; }
+  button { background: #2a3048; color: #e5e9f5; border: 1px solid #3f486b; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  button.active { background: #38e8ff; color: #0d0e17; border-color: #38e8ff; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .card { background: #1e2233; border: 1px solid #2f3652; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .stage { width: 144px; height: 144px; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .bg-dark .stage { background: #11131c; }
+  .bg-light .stage { background: #f2f4f8; }
+  .bg-check .stage { background: repeating-conic-gradient(#2c3247 0% 25%, #202536 0% 50%) 50% / 16px 16px; }
+  canvas { image-rendering: pixelated; width: 128px; height: 128px; }
+  .meta { font-size: 12px; color: #9aa5c4; text-align: center; }
+  .title { font-weight: 600; color: #fff; font-size: 13px; }
+</style>
+</head>
+<body class="bg-check">
+<header>
+  <h1>Gravi Pet · 第一阶段 16 段透明精灵图验收</h1>
+  <button onclick="setBg('bg-check')" id="btn-check" class="active">透明棋盘格</button>
+  <button onclick="setBg('bg-dark')" id="btn-dark">深色桌面</button>
+  <button onclick="setBg('bg-light')" id="btn-light">浅色桌面</button>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+const MANIFEST = {
+  "egg": {
+    "hatch": {
+      "src": "sprites/egg/hatch.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "idle": {
+      "src": "sprites/egg/idle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 29,
+      "fps": 10,
+      "loop": true
+    },
+    "wobble": {
+      "src": "sprites/egg/wobble.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 24,
+      "fps": 10,
+      "loop": true
+    }
+  },
+  "bit": {
+    "error": {
+      "src": "sprites/bit/error.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "evolve": {
+      "src": "sprites/bit/evolve.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "happy": {
+      "src": "sprites/bit/happy.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 29,
+      "fps": 10,
+      "loop": false
+    },
+    "idle": {
+      "src": "sprites/bit/idle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 25,
+      "fps": 10,
+      "loop": true
+    },
+    "sleep": {
+      "src": "sprites/bit/sleep.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "think": {
+      "src": "sprites/bit/think.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "work": {
+      "src": "sprites/bit/work.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    }
+  },
+  "byte": {
+    "error": {
+      "src": "sprites/byte/error.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "happy": {
+      "src": "sprites/byte/happy.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": false
+    },
+    "idle": {
+      "src": "sprites/byte/idle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "sleep": {
+      "src": "sprites/byte/sleep.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "think": {
+      "src": "sprites/byte/think.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    },
+    "work": {
+      "src": "sprites/byte/work.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 30,
+      "fps": 10,
+      "loop": true
+    }
+  }
+};
+const grid = document.getElementById('grid');
+const players = [];
+
+function setBg(cls) {
+  document.body.className = cls;
+  ['check','dark','light'].forEach(k => document.getElementById('btn-'+k).classList.toggle('active', cls === 'bg-'+k));
+}
+
+for (const [form, anims] of Object.entries(MANIFEST)) {
+  for (const [anim, info] of Object.entries(anims)) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="stage"><canvas width="${info.frameWidth}" height="${info.frameHeight}"></canvas></div>
+      <div class="title">${form} / ${anim}</div>
+      <div class="meta">${info.frames} 帧 · ${info.fps}fps · ${info.loop ? '循环' : '单次'}</div>
+    `;
+    grid.appendChild(card);
+    const canvas = card.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const img = new Image();
+    img.src = '../../src/renderer/public/' + info.src;
+    players.push({ img, ctx, info, frame: 0, acc: 0 });
+  }
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = (now - last) / 1000;
+  last = now;
+  for (const p of players) {
+    if (!p.img.complete || p.img.naturalWidth === 0) continue;
+    p.acc += dt;
+    const step = 1 / p.info.fps;
+    while (p.acc >= step) {
+      p.acc -= step;
+      p.frame = (p.frame + 1) % p.info.frames;
+    }
+    p.ctx.clearRect(0, 0, p.info.frameWidth, p.info.frameHeight);
+    p.ctx.drawImage(
+      p.img,
+      p.frame * p.info.frameWidth, 0, p.info.frameWidth, p.info.frameHeight,
+      0, 0, p.info.frameWidth, p.info.frameHeight
+    );
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
