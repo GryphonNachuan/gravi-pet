@@ -10,8 +10,8 @@ export interface PetServiceHooks {
   onPetCommand: (cmd: PetCommand) => void
 }
 
-const THINK_TIMEOUT_MS = 45_000
-const WORK_TIMEOUT_MS = 60_000
+const THINK_TIMEOUT_MS = 180_000
+const WORK_TIMEOUT_MS = 300_000
 const SLEEP_IDLE_MS = 15 * 60 * 1000
 
 function describeToolBubble(toolName?: string): string | null {
@@ -119,7 +119,7 @@ export class PetService {
     switch (ev.kind) {
       case 'session_start':
         this.clearActionFallback()
-        this.hooks.onPetCommand({ type: 'set-anim', anim: 'happy' })
+        this.hooks.onPetCommand({ type: 'play-once', anim: 'happy', afterAnim: 'idle' })
         this.hooks.onPetCommand({ type: 'toast', text: '👋 新对话开始！' })
         break
       case 'thinking':
@@ -139,13 +139,14 @@ export class PetService {
         this.scheduleIdleFallback(THINK_TIMEOUT_MS)
         break
       case 'error':
-        this.clearActionFallback()
-        this.hooks.onPetCommand({ type: 'set-anim', anim: 'error' })
+        // Mid-task tool error: play dizzy error once, then resume thinking while agent handles the error
+        this.hooks.onPetCommand({ type: 'play-once', anim: 'error', afterAnim: 'think' })
         this.hooks.onPetCommand({ type: 'toast', text: '😵 工具报错了！' })
+        this.scheduleIdleFallback(THINK_TIMEOUT_MS)
         break
       case 'done':
         this.clearActionFallback()
-        this.hooks.onPetCommand({ type: 'set-anim', anim: 'happy' })
+        this.hooks.onPetCommand({ type: 'play-once', anim: 'happy', afterAnim: 'idle' })
         this.hooks.onPetCommand({ type: 'toast', text: '✅ 任务完成！' })
         break
       case 'need_approval':

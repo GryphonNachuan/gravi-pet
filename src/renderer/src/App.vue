@@ -15,6 +15,7 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 const evoBadgeRef = ref<HTMLButtonElement | null>(null)
 const form = ref<PetForm>('egg')
 const anim = ref<PetAnim>('idle')
+const baseAction = ref<LogicalAction>('idle')
 const facing = ref<PetFacing>('left')
 const snapshot = ref<PetSnapshot | null>(null)
 const bubbleText = ref<string>('')
@@ -73,7 +74,21 @@ function playAnim(nextAnim: PetAnim): void {
   frameAcc = 0
 }
 
-function triggerAction(action: LogicalAction): void {
+function triggerAction(action: LogicalAction, persistAsBase = true): void {
+  if (persistAsBase && action !== 'happy' && action !== 'error' && action !== 'hatch' && action !== 'evolve') {
+    baseAction.value = action
+  }
+  const resolved = resolveAnim(form.value, action)
+  playAnim(resolved)
+}
+
+function playOneShot(action: 'happy' | 'error', afterAction?: LogicalAction): void {
+  if (afterAction) {
+    baseAction.value = afterAction
+  } else if (baseAction.value === 'sleep') {
+    // Waking up from sleep should settle to idle, not go straight back to sleep
+    baseAction.value = 'idle'
+  }
   const resolved = resolveAnim(form.value, action)
   playAnim(resolved)
 }
@@ -90,12 +105,27 @@ function handleCommand(cmd: PetCommand): void {
     case 'set-form':
       if (cmd.form) {
         form.value = cmd.form
+        baseAction.value = 'idle'
         playAnim('idle')
       }
       break
     case 'set-anim':
       if (cmd.anim) {
-        triggerAction(cmd.anim as LogicalAction)
+        if (anim.value === 'hatch' || anim.value === 'evolve') {
+          baseAction.value = cmd.anim as LogicalAction
+        } else {
+          triggerAction(cmd.anim as LogicalAction, true)
+        }
+      }
+      break
+    case 'play-once':
+      if (cmd.anim === 'happy' || cmd.anim === 'error') {
+        const after = cmd.afterAnim as LogicalAction | undefined
+        if (anim.value === 'hatch' || anim.value === 'evolve') {
+          if (after) baseAction.value = after
+        } else {
+          playOneShot(cmd.anim, after)
+        }
       }
       break
     case 'set-facing':
@@ -105,18 +135,20 @@ function handleCommand(cmd: PetCommand): void {
       break
     case 'play-hatch':
       form.value = 'egg'
+      baseAction.value = 'idle'
       playAnim('hatch')
       showBubble('🥚 正在孵化...', 3200, true)
       break
     case 'play-evolve':
       form.value = 'bit'
+      baseAction.value = 'idle'
       playAnim('evolve')
       showBubble('✨ 进化之光！', 3200, true)
       break
     case 'xp-gain':
       if (cmd.text) showBubble(cmd.text, 2600, true)
-      if (anim.value === 'idle' || anim.value === 'sleep') {
-        triggerAction('happy')
+      if (baseAction.value === 'idle' || baseAction.value === 'sleep') {
+        playOneShot('happy', 'idle')
       }
       break
     case 'toast':
@@ -200,7 +232,8 @@ function onPointerUp(e: PointerEvent): void {
     } else {
       lastClickTime = now
       if (anim.value !== 'hatch' && anim.value !== 'evolve') {
-        triggerAction('happy')
+        // Play happy overlay once, then automatically resume previous baseAction (e.g. think / work)
+        playOneShot('happy')
         const snap = snapshot.value
         const msg = snap
           ? `Lv.${snap.level} · 今日 +${snap.today.xp.toLocaleString()} XP`
@@ -242,7 +275,7 @@ function tick(now: number): void {
         const evolvedTo = nextFormAfterTransition(form.value, anim.value)
         if (evolvedTo) {
           form.value = evolvedTo
-          playAnim('idle')
+          playAnim(resolveAnim(evolvedTo, baseAction.value))
           window.graviApi?.completeEvolution(evolvedTo)
           showBubble(
             evolvedTo === 'bit' ? '🎉 破壳啦！Gravi Bit' : '⚡ 进化成功！Gravi Byte',
@@ -250,7 +283,8 @@ function tick(now: number): void {
             true
           )
         } else {
-          playAnim('idle')
+          // One-shot (happy / error) finished -> resume previous persistent baseAction
+          playAnim(resolveAnim(form.value, baseAction.value))
         }
         break
       }

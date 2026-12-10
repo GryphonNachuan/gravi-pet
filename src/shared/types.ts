@@ -119,9 +119,11 @@ export interface PetSnapshot extends PetSaveData {
 }
 
 export interface PetCommand {
-  type: 'set-form' | 'set-anim' | 'set-facing' | 'play-hatch' | 'play-evolve' | 'toast' | 'xp-gain'
+  type: 'set-form' | 'set-anim' | 'play-once' | 'set-facing' | 'play-hatch' | 'play-evolve' | 'toast' | 'xp-gain'
   form?: PetForm
   anim?: PetAnim
+  /** When type === 'play-once', optional persistent state to resume after the one-shot finishes */
+  afterAnim?: PetAnim
   facing?: PetFacing
   text?: string
   deltaXp?: number
