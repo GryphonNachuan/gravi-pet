@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { GraviApi, PetCommand, PetForm, PetSnapshot } from '@shared/types'
+import type { ActivityKind, GraviApi, PetCommand, PetForm, PetSnapshot } from '@shared/types'
 
 const api: GraviApi = {
   setIgnoreMouseEvents: (ignore) => ipcRenderer.send('pet:set-ignore-mouse', ignore),
@@ -13,6 +13,11 @@ const api: GraviApi = {
   scanNow: () => ipcRenderer.invoke('pet:scan-now'),
   triggerEvolution: () => ipcRenderer.invoke('pet:trigger-evolution'),
   completeEvolution: (newForm: PetForm) => ipcRenderer.invoke('pet:complete-evolution', newForm),
+  getHookStatus: () => ipcRenderer.invoke('pet:get-hook-status'),
+  installHooks: () => ipcRenderer.invoke('pet:install-hooks'),
+  uninstallHooks: () => ipcRenderer.invoke('pet:uninstall-hooks'),
+  simulateActivity: (kind: ActivityKind, toolName?: string) =>
+    ipcRenderer.invoke('pet:simulate-activity', kind, toolName),
   onCommand: (cb) => {
     const handler = (_event: Electron.IpcRendererEvent, cmd: PetCommand) => cb(cmd)
     ipcRenderer.on('pet:command', handler)

@@ -1,5 +1,5 @@
 import { app, BrowserWindow, ipcMain, Menu } from 'electron'
-import type { PetAnim, PetCommand, PetFacing, PetForm, PetSnapshot } from '@shared/types'
+import type { ActivityKind, PetAnim, PetCommand, PetFacing, PetForm, PetSnapshot } from '@shared/types'
 import {
   computeFacingForWindow,
   createDashboardWindow,
@@ -85,6 +85,18 @@ function registerIpc(): void {
   ipcMain.handle('pet:complete-evolution', (_event, newForm: PetForm) =>
     petService!.completeEvolution(newForm)
   )
+  ipcMain.handle('pet:get-hook-status', () => petService!.getHookStatus())
+  ipcMain.handle('pet:install-hooks', () => petService!.installHooks())
+  ipcMain.handle('pet:uninstall-hooks', () => petService!.uninstallHooks())
+  ipcMain.handle('pet:simulate-activity', (_event, kind: ActivityKind, toolName?: string) => {
+    petService!.handleActivity({
+      source: 'antigravity',
+      sessionId: 'simulate',
+      kind,
+      toolName,
+      timestamp: Date.now(),
+    })
+  })
 
   ipcMain.on('pet:open-context-menu', (_event, state: { form: PetForm; anim: PetAnim }) => {
     if (!petWindow || petWindow.isDestroyed()) return
@@ -185,12 +197,12 @@ const gotLock = app.requestSingleInstanceLock()
 if (!gotLock) {
   app.quit()
 } else {
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     petService = new PetService({
       onSnapshot: broadcastSnapshot,
       onPetCommand: sendCommand,
     })
-    petService.start()
+    await petService.start()
     registerIpc()
     petWindow = createPetWindow()
     petWindow.webContents.on('did-finish-load', () => {

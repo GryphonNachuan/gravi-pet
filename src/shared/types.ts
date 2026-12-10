@@ -98,12 +98,24 @@ export interface PetSaveData {
   updatedAt: string
 }
 
+export interface HookStatus {
+  installed: boolean
+  configPath: string
+  relayPath: string
+  serverPort: number
+}
+
 export interface PetSnapshot extends PetSaveData {
   xpInLevel: number
   xpForNextLevel: number
   levelProgress: number
   cacheHitRate: number
   efficiencyGrade: 'S' | 'A' | 'B' | 'C'
+  lastActivity?: {
+    kind: ActivityKind
+    toolName?: string
+    timestamp: number
+  } | null
 }
 
 export interface PetCommand {
@@ -127,6 +139,10 @@ export interface GraviApi {
   scanNow: () => Promise<PetSnapshot>
   triggerEvolution: () => Promise<PetSnapshot>
   completeEvolution: (newForm: PetForm) => Promise<PetSnapshot>
+  getHookStatus: () => Promise<HookStatus>
+  installHooks: () => Promise<HookStatus>
+  uninstallHooks: () => Promise<HookStatus>
+  simulateActivity: (kind: ActivityKind, toolName?: string) => Promise<void>
   onCommand: (cb: (cmd: PetCommand) => void) => () => void
   onSnapshot: (cb: (snap: PetSnapshot) => void) => () => void
 }

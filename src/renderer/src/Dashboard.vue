@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import type { PetForm, PetSnapshot } from '@shared/types'
+import type { HookStatus, PetForm, PetSnapshot } from '@shared/types'
 
 const api = window.graviApi
 const snap = ref<PetSnapshot | null>(null)
+const hookStatus = ref<HookStatus | null>(null)
 const busy = ref(false)
 let unsub: (() => void) | null = null
 
@@ -58,8 +59,27 @@ async function runAction(fn: () => Promise<PetSnapshot>): Promise<void> {
   }
 }
 
+async function toggleHooks(): Promise<void> {
+  if (busy.value || !hookStatus.value) return
+  busy.value = true
+  try {
+    hookStatus.value = hookStatus.value.installed
+      ? await api.uninstallHooks()
+      : await api.installHooks()
+  } finally {
+    busy.value = false
+  }
+}
+
+async function testHookSequence(): Promise<void> {
+  await api.simulateActivity('thinking')
+  setTimeout(() => api.simulateActivity('tool_start', 'run_command'), 1500)
+  setTimeout(() => api.simulateActivity('done'), 3200)
+}
+
 onMounted(async () => {
   snap.value = await window.graviApi.getSnapshot()
+  hookStatus.value = await api.getHookStatus()
   unsub = window.graviApi.onSnapshot((next) => {
     snap.value = next
   })
@@ -121,6 +141,36 @@ onUnmounted(() => {
         <div class="stat-label">缓存命中率</div>
         <div class="stat-val">{{ Math.round(snap.cacheHitRate * 100) }}%</div>
         <div class="stat-sub">命中 {{ fmtNum(snap.totals.cacheReadTokens) }}</div>
+      </div>
+    </section>
+
+    <section class="panel" v-if="hookStatus">
+      <div class="panel-header">
+        <h2>⚡ Antigravity 实时 Hooks 联动</h2>
+        <span class="hook-badge" :class="{ on: hookStatus.installed }">
+          {{ hookStatus.installed ? `已安装 · 127.0.0.1:${hookStatus.serverPort}` : `未安装 · 端口 ${hookStatus.serverPort}` }}
+        </span>
+      </div>
+      <div class="hook-body">
+        <div class="hook-desc">
+          <div>配置路径：<code>{{ hookStatus.configPath }}</code></div>
+          <div v-if="snap.lastActivity" class="hook-last">
+            最近实时事件：<strong>{{ snap.lastActivity.kind }}</strong>
+            <span v-if="snap.lastActivity.toolName">({{ snap.lastActivity.toolName }})</span>
+            · {{ fmtTime(new Date(snap.lastActivity.timestamp).toISOString()) }}
+          </div>
+          <div v-else class="hook-last">安装后，Antigravity 思考、调工具、报错、完成任务都会实时驱动桌宠动画。</div>
+        </div>
+        <div class="actions">
+          <button @click="testHookSequence">模拟联动</button>
+          <button
+            :class="hookStatus.installed ? 'danger' : 'primary'"
+            :disabled="busy"
+            @click="toggleHooks"
+          >
+            {{ hookStatus.installed ? '卸载 Hooks' : '一键安装 Hooks' }}
+          </button>
+        </div>
       </div>
     </section>
 
@@ -343,6 +393,29 @@ html, body, #app {
 }
 .actions button:hover { background: #323a5c; }
 .actions button.danger { border-color: rgba(255, 107, 107, 0.45); color: #ff9c9c; }
+.actions button.primary { background: #45e3ff; color: #0d0e17; border-color: #45e3ff; font-weight: 700; }
+
+.hook-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(143, 155, 192, 0.14);
+  color: #9aa7cc;
+}
+.hook-badge.on {
+  background: rgba(69, 227, 255, 0.16);
+  color: #45e3ff;
+  border: 1px solid rgba(69, 227, 255, 0.4);
+}
+.hook-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hook-desc { font-size: 11px; color: #95a2c7; min-width: 0; }
+.hook-desc code { color: #cdd6f4; font-size: 10.5px; word-break: break-all; }
+.hook-last { margin-top: 4px; color: #b7c2e2; }
 
 .empty { color: #7e89ad; font-size: 12px; padding: 12px 0; text-align: center; }
 .feed { display: flex; flex-direction: column; gap: 5px; max-height: 170px; overflow-y: auto; }
