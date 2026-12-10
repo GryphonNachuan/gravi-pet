@@ -152,13 +152,13 @@ async function processVideo(form, anim, mp4Path) {
 
     // 4. Fixed centered crop & scale normalization so all actions of the same form share identical body size!
     //    - PADDED_VIDEOS (10): 1:1 keyframe occupies ~480px centered in 1280x720 -> extract fixed 460x460 centered -> 128x128
-    //    - UNPADDED bit (idle/happy/sleep): 1:1 keyframe fills 720px height -> resize 74x74 -> center on 128x128 (matches bit/evolve h=70px!)
-    //    - UNPADDED egg (idle/wobble/hatch): extract 720x720 centered -> resize 100x100 -> center on 128x128
+    //    - UNPADDED (egg/* and bit idle/happy/sleep): 1:1 keyframe fills 720px height -> resize 74x74 -> center on 128x128
+    //      so egg/hatch end-frame, bit/*, and bit/evolve start-frame all match pixel-for-pixel (h=70px)!
     const isPadded = PADDED_VIDEOS.has(key)
     const cropSize = isPadded ? 460 : srcH
     const left = Math.round((srcW - cropSize) / 2)
     const top = Math.round((srcH - cropSize) / 2)
-    const targetDraw = isPadded ? FRAME_SIZE : (form === 'egg' ? 100 : 74)
+    const targetDraw = isPadded ? FRAME_SIZE : 74
     const padOffset = Math.round((FRAME_SIZE - targetDraw) / 2)
 
     // 5. Resize each frame (nearest-neighbor for crisp pixel art) & pack horizontal strip
