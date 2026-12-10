@@ -1,7 +1,8 @@
-import { app, BrowserWindow, screen } from 'electron'
+import { app, BrowserWindow, nativeImage, screen } from 'electron'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { PetFacing } from '@shared/types'
+import { resolveResourcePath } from './tray'
 
 export const PET_WINDOW_WIDTH = 220
 export const PET_WINDOW_HEIGHT = 240
@@ -100,12 +101,14 @@ export function createPetWindow(): BrowserWindow {
 }
 
 export function createDashboardWindow(): BrowserWindow {
+  const iconPath = resolveResourcePath('icon.png')
   const win = new BrowserWindow({
     width: 600,
-    height: 680,
+    height: 700,
     minWidth: 520,
     minHeight: 560,
     title: 'Gravi Pet · 状态与成长面板',
+    icon: nativeImage.createFromPath(iconPath),
     backgroundColor: '#131522',
     autoHideMenuBar: true,
     webPreferences: {

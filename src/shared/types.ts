@@ -145,6 +145,8 @@ export interface GraviApi {
   installHooks: () => Promise<HookStatus>
   uninstallHooks: () => Promise<HookStatus>
   simulateActivity: (kind: ActivityKind, toolName?: string) => Promise<void>
+  getAutoLaunch: () => Promise<boolean>
+  setAutoLaunch: (enabled: boolean) => Promise<boolean>
   onCommand: (cb: (cmd: PetCommand) => void) => () => void
   onSnapshot: (cb: (snap: PetSnapshot) => void) => () => void
 }

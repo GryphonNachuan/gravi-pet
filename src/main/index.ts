@@ -8,10 +8,12 @@ import {
   saveWindowPosition,
 } from './windows'
 import { PetService } from './petService'
+import { AppTray, getAutoLaunchEnabled, setAutoLaunchEnabled } from './tray'
 
 let petWindow: BrowserWindow | null = null
 let dashboardWindow: BrowserWindow | null = null
 let petService: PetService | null = null
+let appTray: AppTray | null = null
 let alwaysOnTop = true
 let currentFacing: PetFacing | null = null
 
@@ -28,6 +30,7 @@ function broadcastSnapshot(snap: PetSnapshot): void {
   if (dashboardWindow && !dashboardWindow.isDestroyed()) {
     dashboardWindow.webContents.send('pet:snapshot', snap)
   }
+  appTray?.refresh()
 }
 
 function openOrFocusDashboard(): void {
@@ -96,6 +99,12 @@ function registerIpc(): void {
       toolName,
       timestamp: Date.now(),
     })
+  })
+  ipcMain.handle('app:get-auto-launch', () => getAutoLaunchEnabled())
+  ipcMain.handle('app:set-auto-launch', (_event, enabled: boolean) => {
+    const next = setAutoLaunchEnabled(enabled)
+    appTray?.refresh()
+    return next
   })
 
   ipcMain.on('pet:open-context-menu', (_event, state: { form: PetForm; anim: PetAnim }) => {
@@ -211,9 +220,35 @@ if (!gotLock) {
         broadcastSnapshot(petService.getSnapshot())
       }
     })
+
+    appTray = new AppTray({
+      getSnapshot: () => petService!.getSnapshot(),
+      openDashboard: () => openOrFocusDashboard(),
+      isPetVisible: () => Boolean(petWindow && !petWindow.isDestroyed() && petWindow.isVisible()),
+      togglePetVisible: () => {
+        if (!petWindow || petWindow.isDestroyed()) return false
+        if (petWindow.isVisible()) {
+          petWindow.hide()
+          return false
+        } else {
+          petWindow.show()
+          return true
+        }
+      },
+      resetPosition: () => {
+        if (!petWindow || petWindow.isDestroyed()) return
+        const pos = getDefaultPosition()
+        petWindow.setPosition(pos.x, pos.y)
+        saveWindowPosition(petWindow)
+        syncFacing(true)
+      },
+      quit: () => app.quit(),
+    })
+    appTray.init()
   })
 
   app.on('before-quit', async () => {
+    appTray?.destroy()
     await petService?.stop()
   })
 

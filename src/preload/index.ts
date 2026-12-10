@@ -18,6 +18,8 @@ const api: GraviApi = {
   uninstallHooks: () => ipcRenderer.invoke('pet:uninstall-hooks'),
   simulateActivity: (kind: ActivityKind, toolName?: string) =>
     ipcRenderer.invoke('pet:simulate-activity', kind, toolName),
+  getAutoLaunch: () => ipcRenderer.invoke('app:get-auto-launch'),
+  setAutoLaunch: (enabled: boolean) => ipcRenderer.invoke('app:set-auto-launch', enabled),
   onCommand: (cb) => {
     const handler = (_event: Electron.IpcRendererEvent, cmd: PetCommand) => cb(cmd)
     ipcRenderer.on('pet:command', handler)

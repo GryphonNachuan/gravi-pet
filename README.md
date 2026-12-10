@@ -29,5 +29,5 @@ tools/art/             美术工具脚本（提示词生成 & 精灵图打包）
 - [x] M1 Electron + Vue 3 透明桌宠浮层 + 点击穿透 + 拖拽 + 动画渲染
 - [x] M2 Antigravity 日志增量解析 + 经验/等级/进化系统 + 状态统计面板
 - [x] M3 Hooks 实时联动 + 完成/审批提醒 + 孵化/进化演出
-- [ ] M4 系统托盘 + 首次引导 + Windows 安装包打包
+- [x] M4 系统托盘 + 首次引导 + Windows 安装包打包
 - [ ] M5 完全体美术 + Claude Code / Codex 适配器

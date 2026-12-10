@@ -5,6 +5,7 @@ import type { HookStatus, PetForm, PetSnapshot } from '@shared/types'
 const api = window.graviApi
 const snap = ref<PetSnapshot | null>(null)
 const hookStatus = ref<HookStatus | null>(null)
+const autoLaunch = ref(false)
 const busy = ref(false)
 let unsub: (() => void) | null = null
 
@@ -77,9 +78,14 @@ async function testHookSequence(): Promise<void> {
   setTimeout(() => api.simulateActivity('done'), 3200)
 }
 
+async function toggleAutoLaunch(): Promise<void> {
+  autoLaunch.value = await api.setAutoLaunch(!autoLaunch.value)
+}
+
 onMounted(async () => {
   snap.value = await window.graviApi.getSnapshot()
   hookStatus.value = await api.getHookStatus()
+  autoLaunch.value = await api.getAutoLaunch()
   unsub = window.graviApi.onSnapshot((next) => {
     snap.value = next
   })
@@ -162,6 +168,7 @@ onUnmounted(() => {
           <div v-else class="hook-last">安装后，Antigravity 思考、调工具、报错、完成任务都会实时驱动桌宠动画。</div>
         </div>
         <div class="actions">
+          <button @click="toggleAutoLaunch">{{ autoLaunch ? '✓ 开机自启：开' : '开机自启：关' }}</button>
           <button @click="testHookSequence">模拟联动</button>
           <button
             :class="hookStatus.installed ? 'danger' : 'primary'"

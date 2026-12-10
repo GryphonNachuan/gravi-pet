@@ -1,0 +1,31 @@
+appId: com.gravi.pet
+productName: Gravi Pet
+copyright: Copyright © 2026 Gravi Pet
+directories:
+  output: release
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources/hook-relay.mjs
+    to: hook-relay.mjs
+  - from: resources/icon.png
+    to: icon.png
+  - from: resources/tray-icon.png
+    to: tray-icon.png
+win:
+  icon: resources/icon.ico
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+portable:
+  artifactName: Gravi-Pet-${version}-Portable.exe
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: Gravi-Pet-${version}-Setup.exe
