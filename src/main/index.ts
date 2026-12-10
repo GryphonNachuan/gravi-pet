@@ -1,12 +1,22 @@
 import { app, BrowserWindow, ipcMain, Menu } from 'electron'
-import type { PetAnim, PetCommand, PetForm } from '@shared/types'
-import { createPetWindow, getDefaultPosition, saveWindowPosition } from './windows'
+import type { PetAnim, PetCommand, PetFacing, PetForm } from '@shared/types'
+import { computeFacingForWindow, createPetWindow, getDefaultPosition, saveWindowPosition } from './windows'
 
 let petWindow: BrowserWindow | null = null
 let alwaysOnTop = true
+let currentFacing: PetFacing | null = null
 
 function sendCommand(cmd: PetCommand): void {
   petWindow?.webContents.send('pet:command', cmd)
+}
+
+function syncFacing(force = false): void {
+  if (!petWindow || petWindow.isDestroyed()) return
+  const next = computeFacingForWindow(petWindow)
+  if (force || next !== currentFacing) {
+    currentFacing = next
+    sendCommand({ type: 'set-facing', facing: next })
+  }
 }
 
 function registerIpc(): void {
@@ -23,6 +33,7 @@ function registerIpc(): void {
     if (!petWindow || petWindow.isDestroyed()) return
     const [x, y] = petWindow.getPosition()
     petWindow.setPosition(Math.round(x + dx), Math.round(y + dy), false)
+    syncFacing()
   })
 
   ipcMain.on('pet:drag-end', () => {
@@ -97,6 +108,7 @@ function registerIpc(): void {
           const pos = getDefaultPosition()
           petWindow.setPosition(pos.x, pos.y)
           saveWindowPosition(petWindow)
+          syncFacing(true)
         },
       },
       { type: 'separator' },
@@ -113,6 +125,9 @@ if (!gotLock) {
   app.whenReady().then(() => {
     registerIpc()
     petWindow = createPetWindow()
+    petWindow.webContents.on('did-finish-load', () => {
+      syncFacing(true)
+    })
   })
 
   app.on('window-all-closed', () => {

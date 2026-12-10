@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import type { PetAnim, PetCommand, PetForm, SpriteEntry, SpriteManifest } from '@shared/types'
+import type { PetAnim, PetCommand, PetFacing, PetForm, SpriteEntry, SpriteManifest } from '@shared/types'
 import { nextFormAfterTransition, resolveAnim, type LogicalAction } from '@shared/fsm'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const form = ref<PetForm>('byte')
 const anim = ref<PetAnim>('idle')
+const facing = ref<PetFacing>('left')
 const bubbleText = ref<string>('')
 const bubbleVisible = ref<boolean>(false)
 
@@ -75,6 +76,11 @@ function handleCommand(cmd: PetCommand): void {
     case 'set-anim':
       if (cmd.anim) {
         triggerAction(cmd.anim as LogicalAction)
+      }
+      break
+    case 'set-facing':
+      if (cmd.facing) {
+        facing.value = cmd.facing
       }
       break
     case 'play-hatch':
@@ -204,6 +210,11 @@ function tick(now: number): void {
     if (ctx) {
       ctx.imageSmoothingEnabled = false
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.save()
+      if (facing.value === 'left') {
+        ctx.translate(canvas.width, 0)
+        ctx.scale(-1, 1)
+      }
       ctx.drawImage(
         img,
         frameIndex * entry.frameWidth,
@@ -215,6 +226,7 @@ function tick(now: number): void {
         canvas.width,
         canvas.height
       )
+      ctx.restore()
     }
   }
 

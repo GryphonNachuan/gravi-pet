@@ -1,9 +1,19 @@
 import { app, BrowserWindow, screen } from 'electron'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { PetFacing } from '@shared/types'
 
 export const PET_WINDOW_WIDTH = 220
 export const PET_WINDOW_HEIGHT = 240
+
+export function computeFacingForWindow(win: BrowserWindow): PetFacing {
+  const bounds = win.getBounds()
+  const display = screen.getDisplayMatching(bounds)
+  const petCenterX = bounds.x + bounds.width / 2
+  const screenCenterX = display.workArea.x + display.workArea.width / 2
+  // Left half of screen -> face right; right half of screen -> face left
+  return petCenterX < screenCenterX ? 'right' : 'left'
+}
 
 interface SavedPos {
   x: number

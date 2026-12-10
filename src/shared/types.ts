@@ -1,5 +1,7 @@
 export type PetForm = 'egg' | 'bit' | 'byte'
 
+export type PetFacing = 'left' | 'right'
+
 export type PetAnim =
   | 'idle'
   | 'wobble'
@@ -23,9 +25,10 @@ export interface SpriteEntry {
 export type SpriteManifest = Record<PetForm, Partial<Record<PetAnim, SpriteEntry>>>
 
 export interface PetCommand {
-  type: 'set-form' | 'set-anim' | 'play-hatch' | 'play-evolve' | 'toast'
+  type: 'set-form' | 'set-anim' | 'set-facing' | 'play-hatch' | 'play-evolve' | 'toast'
   form?: PetForm
   anim?: PetAnim
+  facing?: PetFacing
   text?: string
 }
 
