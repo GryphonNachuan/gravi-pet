@@ -12,6 +12,24 @@
 - 通过 Agent Hooks 实时驱动宠物动作（思考、工作、报错、完成、待审批提醒）
 - 蛋 → 幼年 → 成长 → 完全体，完全体按使用习惯分支进化（工程师 / 探险家 / 书写者 / 均衡型）
 
+## CLI 快速使用
+
+```powershell
+# 本地构建并全局注册 gravi-pet 命令
+npm run cli:link
+
+# 常用命令
+gravi-pet start           # 后台启动桌宠浮层（默认命令；加 --fg 前台运行）
+gravi-pet status          # 终端查看等级、经验条、Token 与 Hooks 状态
+gravi-pet dashboard       # 打开图形化状态与统计面板
+gravi-pet hooks install   # 一键安装 Antigravity 实时 Hooks
+gravi-pet hooks uninstall # 卸载 Hooks
+gravi-pet evolve          # 触发孵化 / 进化演出
+gravi-pet sync            # 同步全部 Antigravity 历史日志
+gravi-pet reset           # 重置为 Lv.1 数码蛋
+gravi-pet stop            # 关闭运行中的桌宠
+```
+
 ## 目录
 
 ```

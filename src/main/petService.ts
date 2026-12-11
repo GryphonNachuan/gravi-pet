@@ -2,7 +2,7 @@ import type { ActivityEvent, HookStatus, PetCommand, PetForm, PetSnapshot } from
 import { applyUsageEvent, buildSnapshot, createInitialSave } from '@shared/progression'
 import { SaveStore } from './store'
 import { AntigravityProvider } from './providers/antigravity'
-import { HookServer } from './hookServer'
+import { HookServer, type ControlHandlers } from './hookServer'
 import { getHookStatus, installAntigravityHooks, uninstallAntigravityHooks } from './hookInstaller'
 
 export interface PetServiceHooks {
@@ -44,6 +44,10 @@ export class PetService {
       (ev) => this.handleActivity(ev),
       () => this.scheduleScan()
     )
+  }
+
+  setControlHandlers(handlers: ControlHandlers): void {
+    this.hookServer.setControlHandlers(handlers)
   }
 
   async start(): Promise<void> {

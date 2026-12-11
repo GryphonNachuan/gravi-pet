@@ -211,6 +211,18 @@ if (!gotLock) {
       onSnapshot: broadcastSnapshot,
       onPetCommand: sendCommand,
     })
+    petService.setControlHandlers({
+      getStatus: () => ({
+        snapshot: petService!.getSnapshot(),
+        hooks: petService!.getHookStatus(),
+        pid: process.pid,
+      }),
+      openDashboard: () => openOrFocusDashboard(),
+      syncHistory: () => petService!.syncHistory(),
+      resetAsEgg: () => petService!.resetAsEgg(),
+      triggerEvolution: () => petService!.triggerEvolution(),
+      quit: () => app.quit(),
+    })
     await petService.start()
     registerIpc()
     petWindow = createPetWindow()

@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
-import type { ActivityEvent } from '@shared/types'
+import type { ActivityEvent, HookStatus, PetSnapshot } from '@shared/types'
 
 export const DEFAULT_HOOK_PORT = 49123
 
@@ -15,6 +15,15 @@ interface RawRelayPayload {
   terminationReason?: string
   fullyIdle?: boolean
   timestamp?: number
+}
+
+export interface ControlHandlers {
+  getStatus: () => { snapshot: PetSnapshot; hooks: HookStatus; pid: number }
+  openDashboard: () => void
+  syncHistory: () => PetSnapshot
+  resetAsEgg: () => PetSnapshot
+  triggerEvolution: () => PetSnapshot
+  quit: () => void
 }
 
 function writePortFile(port: number): void {
@@ -65,11 +74,16 @@ function mapRelayToActivity(p: RawRelayPayload): { activity: ActivityEvent | nul
 export class HookServer {
   private server: Server | null = null
   private port = DEFAULT_HOOK_PORT
+  private control: ControlHandlers | null = null
 
   constructor(
     private readonly onActivity: (ev: ActivityEvent) => void,
     private readonly onPostInvocation: () => void
   ) {}
+
+  setControlHandlers(handlers: ControlHandlers): void {
+    this.control = handlers
+  }
 
   getPort(): number {
     return this.port
@@ -81,7 +95,6 @@ export class HookServer {
       this.server = server
 
       server.on('error', () => {
-        // Fallback to any available ephemeral port on 127.0.0.1
         server.listen(0, '127.0.0.1', () => {
           const addr = server.address()
           if (addr && typeof addr === 'object') {
@@ -110,14 +123,47 @@ export class HookServer {
     })
   }
 
+  private sendJson(res: ServerResponse, status: number, payload: unknown): void {
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' })
+    res.end(JSON.stringify(payload))
+  }
+
   private handleRequest(req: IncomingMessage, res: ServerResponse): void {
-    if (req.method === 'GET' && req.url === '/health') {
-      res.writeHead(200, { 'Content-Type': 'application/json' })
-      res.end(JSON.stringify({ ok: true, port: this.port }))
+    const url = req.url ?? ''
+
+    if (req.method === 'GET' && url === '/health') {
+      this.sendJson(res, 200, { ok: true, port: this.port, pid: process.pid })
       return
     }
 
-    if (req.method !== 'POST' || req.url !== '/hook') {
+    if (req.method === 'GET' && url === '/status' && this.control) {
+      this.sendJson(res, 200, this.control.getStatus())
+      return
+    }
+
+    if (req.method === 'POST' && url.startsWith('/cmd/') && this.control) {
+      switch (url) {
+        case '/cmd/dashboard':
+          this.control.openDashboard()
+          this.sendJson(res, 200, { ok: true })
+          return
+        case '/cmd/sync':
+          this.sendJson(res, 200, { ok: true, snapshot: this.control.syncHistory() })
+          return
+        case '/cmd/reset':
+          this.sendJson(res, 200, { ok: true, snapshot: this.control.resetAsEgg() })
+          return
+        case '/cmd/evolve':
+          this.sendJson(res, 200, { ok: true, snapshot: this.control.triggerEvolution() })
+          return
+        case '/cmd/quit':
+          this.sendJson(res, 200, { ok: true })
+          setTimeout(() => this.control?.quit(), 80)
+          return
+      }
+    }
+
+    if (req.method !== 'POST' || url !== '/hook') {
       res.writeHead(404)
       res.end()
       return
@@ -129,8 +175,7 @@ export class HookServer {
       if (body.length < 65536) body += chunk
     })
     req.on('end', () => {
-      res.writeHead(200, { 'Content-Type': 'application/json' })
-      res.end('{"ok":true}')
+      this.sendJson(res, 200, { ok: true })
       try {
         const parsed = JSON.parse(body) as RawRelayPayload
         const { activity, triggerScan } = mapRelayToActivity(parsed)
