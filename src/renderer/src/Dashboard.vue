@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import type { HookStatus, PetForm, PetSnapshot } from '@shared/types'
+import type { AgentSource, HookStatus, PetForm, PetSnapshot } from '@shared/types'
+
+const SOURCE_META: Array<{ id: AgentSource; label: string }> = [
+  { id: 'antigravity', label: 'Antigravity' },
+  { id: 'claude-code', label: 'Claude Code' },
+  { id: 'codex', label: 'Codex' },
+]
 
 const api = window.graviApi
 const snap = ref<PetSnapshot | null>(null)
@@ -60,13 +66,14 @@ async function runAction(fn: () => Promise<PetSnapshot>): Promise<void> {
   }
 }
 
-async function toggleHooks(): Promise<void> {
+async function togglePlatformHook(source: AgentSource): Promise<void> {
   if (busy.value || !hookStatus.value) return
   busy.value = true
   try {
-    hookStatus.value = hookStatus.value.installed
-      ? await api.uninstallHooks()
-      : await api.installHooks()
+    const isInstalled = hookStatus.value.platforms[source]?.installed
+    hookStatus.value = isInstalled
+      ? await api.uninstallHooks(source)
+      : await api.installHooks(source)
   } finally {
     busy.value = false
   }
@@ -152,32 +159,38 @@ onUnmounted(() => {
 
     <section class="panel" v-if="hookStatus">
       <div class="panel-header">
-        <h2>⚡ Antigravity 实时 Hooks 联动</h2>
-        <span class="hook-badge" :class="{ on: hookStatus.installed }">
-          {{ hookStatus.installed ? `已安装 · 127.0.0.1:${hookStatus.serverPort}` : `未安装 · 端口 ${hookStatus.serverPort}` }}
-        </span>
-      </div>
-      <div class="hook-body">
-        <div class="hook-desc">
-          <div>配置路径：<code>{{ hookStatus.configPath }}</code></div>
-          <div v-if="snap.lastActivity" class="hook-last">
-            最近实时事件：<strong>{{ snap.lastActivity.kind }}</strong>
-            <span v-if="snap.lastActivity.toolName">({{ snap.lastActivity.toolName }})</span>
-            · {{ fmtTime(new Date(snap.lastActivity.timestamp).toISOString()) }}
-          </div>
-          <div v-else class="hook-last">安装后，Antigravity 思考、调工具、报错、完成任务都会实时驱动桌宠动画。</div>
-        </div>
+        <h2>⚡ 多平台 AI Agent 接入与实时 Hooks</h2>
         <div class="actions">
           <button @click="toggleAutoLaunch">{{ autoLaunch ? '✓ 开机自启：开' : '开机自启：关' }}</button>
           <button @click="testHookSequence">模拟联动</button>
-          <button
-            :class="hookStatus.installed ? 'danger' : 'primary'"
-            :disabled="busy"
-            @click="toggleHooks"
-          >
-            {{ hookStatus.installed ? '卸载 Hooks' : '一键安装 Hooks' }}
-          </button>
         </div>
+      </div>
+      <div class="platform-list">
+        <div v-for="s in SOURCE_META" :key="s.id" class="platform-row">
+          <div class="platform-info">
+            <span class="platform-name">{{ s.label }}</span>
+            <span class="hook-badge" :class="{ on: hookStatus.platforms[s.id]?.installed }">
+              {{ hookStatus.platforms[s.id]?.installed ? 'Hooks 已装' : (hookStatus.platforms[s.id]?.detected ? '已检测到目录' : '未检测到') }}
+            </span>
+          </div>
+          <div class="platform-xp">
+            {{ (snap.bySource?.[s.id]?.xp ?? 0).toLocaleString() }} XP · {{ snap.bySource?.[s.id]?.requests ?? 0 }} 次
+          </div>
+          <div class="actions">
+            <button
+              :class="hookStatus.platforms[s.id]?.installed ? 'danger' : 'primary'"
+              :disabled="busy"
+              @click="togglePlatformHook(s.id)"
+            >
+              {{ hookStatus.platforms[s.id]?.installed ? '卸载' : '安装 Hooks' }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div v-if="snap.lastActivity" class="hook-last">
+        最近实时事件：<strong>{{ snap.lastActivity.kind }}</strong>
+        <span v-if="snap.lastActivity.toolName">({{ snap.lastActivity.toolName }})</span>
+        · {{ fmtTime(new Date(snap.lastActivity.timestamp).toISOString()) }}
       </div>
     </section>
 
@@ -414,15 +427,20 @@ html, body, #app {
   color: #45e3ff;
   border: 1px solid rgba(69, 227, 255, 0.4);
 }
-.hook-body {
-  display: flex;
+.platform-list { display: flex; flex-direction: column; gap: 6px; }
+.platform-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  padding: 7px 10px;
+  background: #151828;
+  border-radius: 8px;
 }
-.hook-desc { font-size: 11px; color: #95a2c7; min-width: 0; }
-.hook-desc code { color: #cdd6f4; font-size: 10.5px; word-break: break-all; }
-.hook-last { margin-top: 4px; color: #b7c2e2; }
+.platform-info { display: flex; align-items: center; gap: 8px; }
+.platform-name { font-weight: 600; font-size: 12px; color: #e6ecff; }
+.platform-xp { font-size: 11px; color: #95a2c7; font-variant-numeric: tabular-nums; }
+.hook-last { margin-top: 8px; font-size: 11px; color: #b7c2e2; }
 
 .empty { color: #7e89ad; font-size: 12px; padding: 12px 0; text-align: center; }
 .feed { display: flex; flex-direction: column; gap: 5px; max-height: 170px; overflow-y: auto; }

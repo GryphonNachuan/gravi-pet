@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Ultra-lightweight Antigravity Hook relay for Gravi Pet.
-// Reads hook JSON from stdin, forwards to Gravi Pet local HTTP server (350ms timeout),
-// and ALWAYS outputs valid non-blocking JSON to stdout with exit code 0.
+// Universal ultra-lightweight Hook relay for Gravi Pet.
+// Supports: Antigravity (stdin), Claude Code (stdin, --source claude-code), Codex (argv JSON, --source codex).
+// Always forwards with 350ms hard timeout and exits 0 without ever blocking the host agent.
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -15,14 +15,21 @@ function getPort() {
       const n = Number(readFileSync(p, 'utf8').trim())
       if (Number.isInteger(n) && n > 0 && n < 65536) return n
     }
-  } catch {
-    // ignore
-  }
+  } catch {}
   return DEFAULT_PORT
+}
+
+function parseSourceArg() {
+  const args = process.argv.slice(2)
+  const idx = args.indexOf('--source')
+  const val = idx >= 0 ? args[idx + 1] : 'antigravity'
+  const positional = args.filter((_, i) => i !== idx && i !== idx + 1)
+  return { source: val || 'antigravity', positional }
 }
 
 function readStdin(timeoutMs = 200) {
   return new Promise((resolve) => {
+    if (process.stdin.isTTY) return resolve('')
     let data = ''
     let done = false
     const finish = () => {
@@ -43,7 +50,14 @@ function readStdin(timeoutMs = 200) {
 }
 
 async function main() {
-  const raw = await readStdin()
+  const { source, positional } = parseSourceArg()
+  let raw = ''
+  if (source === 'codex' && positional.length > 0) {
+    raw = positional[positional.length - 1]
+  } else {
+    raw = await readStdin()
+  }
+
   let payload = {}
   try {
     if (raw.trim()) payload = JSON.parse(raw)
@@ -51,9 +65,27 @@ async function main() {
     payload = {}
   }
 
-  const eventName = typeof payload.hookEventName === 'string' ? payload.hookEventName : ''
+  const eventName =
+    typeof payload.hookEventName === 'string'
+      ? payload.hookEventName
+      : typeof payload.hook_event_name === 'string'
+        ? payload.hook_event_name
+        : typeof payload.type === 'string'
+          ? payload.type
+          : ''
 
-  // Forward to local Gravi Pet HTTP server with strict 350ms timeout
+  const toolName =
+    payload.toolCall?.name ??
+    payload.tool_name ??
+    ''
+
+  const hasError =
+    (typeof payload.error === 'string' && payload.error.trim().length > 0)
+      ? payload.error
+      : payload.tool_response?.is_error
+        ? 'tool error'
+        : ''
+
   try {
     const controller = new AbortController()
     const t = setTimeout(() => controller.abort(), 350)
@@ -61,11 +93,12 @@ async function main() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        source,
         hookEventName: eventName,
-        conversationId: payload.conversationId ?? '',
+        conversationId: payload.conversationId ?? payload.session_id ?? payload['thread-id'] ?? '',
         modelName: payload.modelName ?? '',
-        toolName: payload.toolCall?.name ?? '',
-        error: payload.error ?? '',
+        toolName,
+        error: hasError,
         terminationReason: payload.terminationReason ?? '',
         fullyIdle: Boolean(payload.fullyIdle),
         timestamp: Date.now(),
@@ -74,13 +107,16 @@ async function main() {
     }).catch(() => {})
     clearTimeout(t)
   } catch {
-    // Never fail or block Antigravity
+    // Never fail or block host agent
   }
 
-  // Always emit valid non-blocking hook response
-  if (eventName === 'PreToolUse') {
-    process.stdout.write(JSON.stringify({ decision: 'allow' }) + '\n')
-  } else {
+  if (source === 'antigravity') {
+    if (eventName === 'PreToolUse') {
+      process.stdout.write(JSON.stringify({ decision: 'allow' }) + '\n')
+    } else {
+      process.stdout.write('{}\n')
+    }
+  } else if (source === 'claude-code') {
     process.stdout.write('{}\n')
   }
 }

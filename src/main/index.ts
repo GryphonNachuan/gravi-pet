@@ -1,5 +1,5 @@
 import { app, BrowserWindow, ipcMain, Menu } from 'electron'
-import type { ActivityKind, PetAnim, PetCommand, PetFacing, PetForm, PetSnapshot } from '@shared/types'
+import type { ActivityKind, AgentSource, PetAnim, PetCommand, PetFacing, PetForm, PetSnapshot } from '@shared/types'
 import {
   computeFacingForWindow,
   createDashboardWindow,
@@ -89,8 +89,8 @@ function registerIpc(): void {
     petService!.completeEvolution(newForm)
   )
   ipcMain.handle('pet:get-hook-status', () => petService!.getHookStatus())
-  ipcMain.handle('pet:install-hooks', () => petService!.installHooks())
-  ipcMain.handle('pet:uninstall-hooks', () => petService!.uninstallHooks())
+  ipcMain.handle('pet:install-hooks', (_event, source?: AgentSource) => petService!.installHooks(source ?? 'antigravity'))
+  ipcMain.handle('pet:uninstall-hooks', (_event, source?: AgentSource) => petService!.uninstallHooks(source ?? 'antigravity'))
   ipcMain.handle('pet:simulate-activity', (_event, kind: ActivityKind, toolName?: string) => {
     petService!.handleActivity({
       source: 'antigravity',

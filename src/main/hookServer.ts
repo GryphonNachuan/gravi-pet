@@ -7,6 +7,7 @@ import type { ActivityEvent, HookStatus, PetSnapshot } from '@shared/types'
 export const DEFAULT_HOOK_PORT = 49123
 
 interface RawRelayPayload {
+  source?: 'antigravity' | 'claude-code' | 'codex'
   hookEventName?: string
   conversationId?: string
   modelName?: string
@@ -39,12 +40,14 @@ function writePortFile(port: number): void {
 function mapRelayToActivity(p: RawRelayPayload): { activity: ActivityEvent | null; triggerScan: boolean } {
   const ts = typeof p.timestamp === 'number' ? p.timestamp : Date.now()
   const sessionId = p.conversationId ?? ''
-  const base = { source: 'antigravity' as const, sessionId, timestamp: ts }
+  const source = p.source ?? 'antigravity'
+  const base = { source, sessionId, timestamp: ts }
 
   switch (p.hookEventName) {
     case 'SessionStart':
       return { activity: { ...base, kind: 'session_start' }, triggerScan: false }
     case 'PreInvocation':
+    case 'UserPromptSubmit':
       return { activity: { ...base, kind: 'thinking' }, triggerScan: false }
     case 'PostInvocation':
       return { activity: null, triggerScan: true }
@@ -58,11 +61,15 @@ function mapRelayToActivity(p: RawRelayPayload): { activity: ActivityEvent | nul
         }
       }
       return { activity: { ...base, kind: 'tool_end', toolName: p.toolName }, triggerScan: false }
+    case 'Notification':
+      return { activity: { ...base, kind: 'need_approval' }, triggerScan: false }
+    case 'agent-turn-complete':
+      return { activity: { ...base, kind: 'done' }, triggerScan: true }
     case 'Stop':
       if (p.error && p.error.trim().length > 0) {
         return { activity: { ...base, kind: 'error', error: p.error }, triggerScan: true }
       }
-      if (p.fullyIdle || p.terminationReason === 'NO_TOOL_CALL') {
+      if (source === 'claude-code' || p.fullyIdle || p.terminationReason === 'NO_TOOL_CALL') {
         return { activity: { ...base, kind: 'done' }, triggerScan: true }
       }
       return { activity: null, triggerScan: true }

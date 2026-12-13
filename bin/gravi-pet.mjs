@@ -183,7 +183,11 @@ function loadOfflineSnapshot() {
   }
 }
 
-function getHooksConfigPath() {
+const RELAY_MARKER = 'hook-relay.mjs'
+
+function getHooksConfigPath(source = 'antigravity') {
+  if (source === 'claude-code') return join(homedir(), '.claude', 'settings.json')
+  if (source === 'codex') return join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'config.toml')
   return join(homedir(), '.gemini', 'config', 'hooks.json')
 }
 
@@ -200,50 +204,117 @@ function readHooksJson(configPath) {
   }
 }
 
-function checkHooksInstalled() {
-  const cfg = readHooksJson(getHooksConfigPath())
-  return Boolean(cfg[HOOK_KEY]) && existsSync(getInstalledRelayPath())
+function isClaudeEntryOurs(entry) {
+  return Boolean(entry && Array.isArray(entry.hooks) && entry.hooks.some((h) => typeof h?.command === 'string' && h.command.includes(RELAY_MARKER)))
 }
 
-function cliInstallHooks() {
-  const configPath = getHooksConfigPath()
+function checkHooksInstalled(source = 'antigravity') {
+  if (!existsSync(getInstalledRelayPath())) return false
+  const cfgPath = getHooksConfigPath(source)
+  if (!existsSync(cfgPath)) return false
+  if (source === 'antigravity') return Boolean(readHooksJson(cfgPath)[HOOK_KEY])
+  if (source === 'claude-code') {
+    const hooks = readHooksJson(cfgPath).hooks || {}
+    return Object.values(hooks).some((arr) => Array.isArray(arr) && arr.some(isClaudeEntryOurs))
+  }
+  if (source === 'codex') {
+    const content = readFileSync(cfgPath, 'utf8')
+    return content.includes(RELAY_MARKER) && /^\s*notify\s*=/m.test(content)
+  }
+  return false
+}
+
+function cliInstallHooks(target = 'antigravity') {
+  const sources = target === 'all' ? ['antigravity', 'claude-code', 'codex'] : [target]
   const relayPath = getInstalledRelayPath()
   const srcRelay = join(pkgRoot, 'resources', 'hook-relay.mjs')
-
   mkdirSync(dirname(relayPath), { recursive: true })
   copyFileSync(srcRelay, relayPath)
+  const relayPosix = relayPath.replace(/\\/g, '/')
 
-  mkdirSync(dirname(configPath), { recursive: true })
-  if (existsSync(configPath) && !existsSync(`${configPath}.bak`)) {
-    copyFileSync(configPath, `${configPath}.bak`)
+  for (const source of sources) {
+    const configPath = getHooksConfigPath(source)
+    mkdirSync(dirname(configPath), { recursive: true })
+    if (existsSync(configPath) && !existsSync(`${configPath}.bak`)) {
+      copyFileSync(configPath, `${configPath}.bak`)
+    }
+    if (source === 'antigravity') {
+      const existing = readHooksJson(configPath)
+      const cmd = `node "${relayPosix}" --source antigravity`
+      const simpleHandler = [{ type: 'command', command: cmd, timeout: 3 }]
+      const toolHandler = [{ matcher: '*', hooks: simpleHandler }]
+      existing[HOOK_KEY] = {
+        enabled: true,
+        SessionStart: simpleHandler,
+        PreInvocation: simpleHandler,
+        PostInvocation: simpleHandler,
+        PreToolUse: toolHandler,
+        PostToolUse: toolHandler,
+        Stop: simpleHandler,
+      }
+      writeFileSync(configPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
+    } else if (source === 'claude-code') {
+      const settings = readHooksJson(configPath)
+      const hooks = settings.hooks && typeof settings.hooks === 'object' ? settings.hooks : {}
+      const cmd = `node "${relayPosix}" --source claude-code`
+      const toolEntry = { matcher: '.*', hooks: [{ type: 'command', command: cmd }] }
+      const plainEntry = { hooks: [{ type: 'command', command: cmd }] }
+      for (const [ev, entry] of [['UserPromptSubmit', plainEntry], ['PreToolUse', toolEntry], ['PostToolUse', toolEntry], ['Notification', plainEntry], ['Stop', plainEntry]]) {
+        const list = Array.isArray(hooks[ev]) ? hooks[ev].filter((x) => !isClaudeEntryOurs(x)) : []
+        list.push(entry)
+        hooks[ev] = list
+      }
+      settings.hooks = hooks
+      writeFileSync(configPath, JSON.stringify(settings, null, 2) + '\n', 'utf8')
+    } else if (source === 'codex') {
+      const notifyLine = `notify = ["node", "${relayPosix}", "--source", "codex"] # gravi-pet`
+      let content = existsSync(configPath) ? readFileSync(configPath, 'utf8') : ''
+      if (content.includes(RELAY_MARKER)) {
+        content = content.replace(/^\s*notify\s*=.*hook-relay\.mjs.*$/m, notifyLine)
+      } else if (/^\s*notify\s*=/m.test(content)) {
+        console.log(`${c.gold}! Codex 已存在自定义 notify 配置，未覆盖 (${configPath})${c.reset}`)
+        continue
+      } else {
+        const firstSection = content.search(/^\s*\[/m)
+        content = firstSection >= 0
+          ? content.slice(0, firstSection) + notifyLine + '\n\n' + content.slice(firstSection)
+          : (content.trimEnd() ? content.trimEnd() + '\n' : '') + notifyLine + '\n'
+      }
+      writeFileSync(configPath, content, 'utf8')
+    }
+    console.log(`${c.green}✓${c.reset} ${source} Hooks 已安装到 ${c.dim}${configPath}${c.reset}`)
   }
-  const existing = readHooksJson(configPath)
-  const cmd = `node "${relayPath.replace(/\\/g, '/')}"`
-  const simpleHandler = [{ type: 'command', command: cmd, timeout: 3 }]
-  const toolHandler = [{ matcher: '*', hooks: simpleHandler }]
-  existing[HOOK_KEY] = {
-    enabled: true,
-    SessionStart: simpleHandler,
-    PreInvocation: simpleHandler,
-    PostInvocation: simpleHandler,
-    PreToolUse: toolHandler,
-    PostToolUse: toolHandler,
-    Stop: simpleHandler,
-  }
-  writeFileSync(configPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
-  console.log(`${c.green}✓${c.reset} Antigravity Hooks 已安装到 ${c.dim}${configPath}${c.reset}`)
 }
 
-function cliUninstallHooks() {
-  const configPath = getHooksConfigPath()
-  if (existsSync(configPath)) {
-    const existing = readHooksJson(configPath)
-    if (HOOK_KEY in existing) {
-      delete existing[HOOK_KEY]
-      writeFileSync(configPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
+function cliUninstallHooks(target = 'antigravity') {
+  const sources = target === 'all' ? ['antigravity', 'claude-code', 'codex'] : [target]
+  for (const source of sources) {
+    const configPath = getHooksConfigPath(source)
+    if (!existsSync(configPath)) continue
+    if (source === 'antigravity') {
+      const existing = readHooksJson(configPath)
+      if (HOOK_KEY in existing) {
+        delete existing[HOOK_KEY]
+        writeFileSync(configPath, JSON.stringify(existing, null, 2) + '\n', 'utf8')
+      }
+    } else if (source === 'claude-code') {
+      const settings = readHooksJson(configPath)
+      if (settings.hooks && typeof settings.hooks === 'object') {
+        for (const k of Object.keys(settings.hooks)) {
+          if (Array.isArray(settings.hooks[k])) {
+            settings.hooks[k] = settings.hooks[k].filter((x) => !isClaudeEntryOurs(x))
+            if (settings.hooks[k].length === 0) delete settings.hooks[k]
+          }
+        }
+        writeFileSync(configPath, JSON.stringify(settings, null, 2) + '\n', 'utf8')
+      }
+    } else if (source === 'codex') {
+      const content = readFileSync(configPath, 'utf8')
+      const cleaned = content.split('\n').filter((l) => !(l.includes(RELAY_MARKER) && /^\s*notify\s*=/.test(l))).join('\n')
+      writeFileSync(configPath, cleaned, 'utf8')
     }
+    console.log(`${c.green}✓${c.reset} ${source} Hooks 已卸载`)
   }
-  console.log(`${c.green}✓${c.reset} Antigravity Hooks 已卸载`)
 }
 
 async function cmdStart(foreground = false) {
@@ -342,9 +413,9 @@ ${c.bold}命令:${c.reset}
   evolve                触发待执行的孵化 / 进化演出
   sync                  重新同步全部 Antigravity 历史日志
   reset                 重置为 Lv.1 数码蛋（从零新养）
-  hooks status          查看 Antigravity Hooks 安装状态
-  hooks install         一键安装 Antigravity 实时 Hooks
-  hooks uninstall       卸载 Antigravity Hooks
+  hooks status                        查看三平台 Hooks 安装状态
+  hooks install [平台|all]            安装 Hooks（antigravity / claude-code / codex / all）
+  hooks uninstall [平台|all]          卸载 Hooks
   help, -h, --help      显示此帮助
   -v, --version         显示版本号
 `)
@@ -400,11 +471,14 @@ async function main() {
     }
     case 'hooks': {
       const sub = args[1] ?? 'status'
-      if (sub === 'install') cliInstallHooks()
-      else if (sub === 'uninstall') cliUninstallHooks()
+      const target = args[2] ?? 'antigravity'
+      if (sub === 'install') cliInstallHooks(target)
+      else if (sub === 'uninstall') cliUninstallHooks(target)
       else {
-        const on = checkHooksInstalled()
-        console.log(`Antigravity Hooks: ${on ? `${c.green}已安装${c.reset}` : `${c.gold}未安装${c.reset}`} (${getHooksConfigPath()})`)
+        for (const s of ['antigravity', 'claude-code', 'codex']) {
+          const on = checkHooksInstalled(s)
+          console.log(`  ${s.padEnd(13)} ${on ? `${c.green}✓ 已安装${c.reset}` : `${c.dim}○ 未安装${c.reset}`}  ${c.dim}${getHooksConfigPath(s)}${c.reset}`)
+        }
       }
       break
     }

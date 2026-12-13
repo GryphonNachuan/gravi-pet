@@ -1,9 +1,12 @@
-import type { ActivityEvent, HookStatus, PetCommand, PetForm, PetSnapshot } from '@shared/types'
+import type { ActivityEvent, AgentSource, HookStatus, PetCommand, PetForm, PetSnapshot, UsageEvent } from '@shared/types'
 import { applyUsageEvent, buildSnapshot, createInitialSave } from '@shared/progression'
 import { SaveStore } from './store'
+import type { AgentProvider } from './providers/types'
 import { AntigravityProvider } from './providers/antigravity'
+import { ClaudeCodeProvider } from './providers/claudeCode'
+import { CodexProvider } from './providers/codex'
 import { HookServer, type ControlHandlers } from './hookServer'
-import { getHookStatus, installAntigravityHooks, uninstallAntigravityHooks } from './hookInstaller'
+import { getHookStatus, installPlatformHooks, uninstallPlatformHooks } from './hookInstaller'
 
 export interface PetServiceHooks {
   onSnapshot: (snap: PetSnapshot) => void
@@ -26,7 +29,7 @@ function describeToolBubble(toolName?: string): string | null {
 
 export class PetService {
   private readonly store: SaveStore
-  private readonly provider: AntigravityProvider
+  private readonly providers: AgentProvider[]
   private readonly hookServer: HookServer
   private readonly hooks: PetServiceHooks
   private scanQueued = false
@@ -39,7 +42,11 @@ export class PetService {
   constructor(hooks: PetServiceHooks) {
     this.hooks = hooks
     this.store = new SaveStore()
-    this.provider = new AntigravityProvider()
+    this.providers = [
+      new AntigravityProvider(),
+      new ClaudeCodeProvider(),
+      new CodexProvider(),
+    ]
     this.hookServer = new HookServer(
       (ev) => this.handleActivity(ev),
       () => this.scheduleScan()
@@ -59,9 +66,11 @@ export class PetService {
       this.scanIncremental(false)
     }
 
-    this.provider.startWatching(() => {
-      this.scheduleScan()
-    })
+    for (const provider of this.providers) {
+      provider.startWatching(() => {
+        this.scheduleScan()
+      })
+    }
 
     // Check every 60s if Gravi has been idle for 15+ minutes -> fall asleep
     this.sleepCheckTimer = setInterval(() => {
@@ -75,7 +84,9 @@ export class PetService {
   async stop(): Promise<void> {
     if (this.actionFallbackTimer) clearTimeout(this.actionFallbackTimer)
     if (this.sleepCheckTimer) clearInterval(this.sleepCheckTimer)
-    await this.provider.stopWatching()
+    for (const provider of this.providers) {
+      await provider.stopWatching()
+    }
     await this.hookServer.stop()
   }
 
@@ -83,15 +94,15 @@ export class PetService {
     return getHookStatus(this.hookServer.getPort())
   }
 
-  installHooks(): HookStatus {
-    const status = installAntigravityHooks(this.hookServer.getPort())
-    this.hooks.onPetCommand({ type: 'toast', text: '⚡ Antigravity Hooks 已安装！' })
+  installHooks(source: AgentSource = 'antigravity'): HookStatus {
+    const status = installPlatformHooks(source, this.hookServer.getPort())
+    this.hooks.onPetCommand({ type: 'toast', text: `⚡ ${source} Hooks 已安装！` })
     return status
   }
 
-  uninstallHooks(): HookStatus {
-    const status = uninstallAntigravityHooks(this.hookServer.getPort())
-    this.hooks.onPetCommand({ type: 'toast', text: 'Hooks 已卸载' })
+  uninstallHooks(source: AgentSource = 'antigravity'): HookStatus {
+    const status = uninstallPlatformHooks(source, this.hookServer.getPort())
+    this.hooks.onPetCommand({ type: 'toast', text: `${source} Hooks 已卸载` })
     return status
   }
 
@@ -177,9 +188,18 @@ export class PetService {
     }
   }
 
-  scanIncremental(emitFeedback = true): PetSnapshot {
+  private scanAllProviders(): UsageEvent[] {
     const cursors = this.store.getCursors()
-    const { events } = this.provider.scanIncremental(cursors)
+    const all: UsageEvent[] = []
+    for (const provider of this.providers) {
+      all.push(...provider.scanIncremental(cursors).events)
+    }
+    all.sort((a, b) => a.timestamp.localeCompare(b.timestamp))
+    return all
+  }
+
+  scanIncremental(emitFeedback = true): PetSnapshot {
+    const events = this.scanAllProviders()
     if (events.length === 0) {
       return this.getSnapshot()
     }
@@ -227,8 +247,7 @@ export class PetService {
     this.store.setSave(fresh)
     this.store.clearCursors()
 
-    const cursors = this.store.getCursors()
-    const { events } = this.provider.scanIncremental(cursors)
+    const events = this.scanAllProviders()
     for (const ev of events) {
       applyUsageEvent(fresh, ev)
     }
@@ -256,7 +275,9 @@ export class PetService {
     this.store.setSave(fresh)
     this.store.clearCursors()
     const cursors = this.store.getCursors()
-    this.provider.markAllAtEnd(cursors)
+    for (const provider of this.providers) {
+      provider.markAllAtEnd(cursors)
+    }
     this.store.flushCursors()
 
     const snap = this.getSnapshot()

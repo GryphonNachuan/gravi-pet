@@ -7,6 +7,8 @@ import { createInitialSave } from '@shared/progression'
 export interface FileCursor {
   byteOffset: number
   lastStepIndex: number
+  seenIds?: string[]
+  lastModel?: string
 }
 
 export type CursorMap = Record<string, FileCursor>

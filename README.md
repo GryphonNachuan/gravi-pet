@@ -2,8 +2,7 @@
 
 一只以 AI Agent Token 消耗为经验、会升级和进化的桌面宠物。
 
-- **首发平台**：Google Antigravity（App / CLI / IDE）
-- **规划支持**：Claude Code、Codex
+- **已支持平台**：Google Antigravity（App / CLI / IDE）、Claude Code、Codex
 - **技术栈**：Electron + Vue 3 + TypeScript（electron-vite）
 
 ## 核心玩法
@@ -22,8 +21,8 @@ npm run cli:link
 gravi-pet start           # 后台启动桌宠浮层（默认命令；加 --fg 前台运行）
 gravi-pet status          # 终端查看等级、经验条、Token 与 Hooks 状态
 gravi-pet dashboard       # 打开图形化状态与统计面板
-gravi-pet hooks install   # 一键安装 Antigravity 实时 Hooks
-gravi-pet hooks uninstall # 卸载 Hooks
+gravi-pet hooks install [平台|all]   # 一键安装 Hooks（antigravity / claude-code / codex / all）
+gravi-pet hooks uninstall [平台|all] # 卸载 Hooks
 gravi-pet evolve          # 触发孵化 / 进化演出
 gravi-pet sync            # 同步全部 Antigravity 历史日志
 gravi-pet reset           # 重置为 Lv.1 数码蛋
@@ -48,4 +47,5 @@ tools/art/             美术工具脚本（提示词生成 & 精灵图打包）
 - [x] M2 Antigravity 日志增量解析 + 经验/等级/进化系统 + 状态统计面板
 - [x] M3 Hooks 实时联动 + 完成/审批提醒 + 孵化/进化演出
 - [x] M4 系统托盘 + 首次引导 + Windows 安装包打包
-- [ ] M5 完全体美术 + Claude Code / Codex 适配器
+- [x] M5-A 多平台生态扩展（Claude Code + Codex 日志解析与 Hooks 接入）
+- [ ] M5-B 美术扩展（第二/三阶段动作 + Lv.30 完全体四分支）

@@ -59,11 +59,18 @@ export type SpriteManifest = Record<PetForm, Partial<Record<PetAnim, SpriteEntry
 
 export interface XpHistoryItem {
   id: string
+  source?: AgentSource
   timestamp: string
   model: string
   xp: number
   inputTokens: number
   cacheReadTokens: number
+  outputTokens: number
+}
+
+export interface SourceStats {
+  xp: number
+  requests: number
   outputTokens: number
 }
 
@@ -79,6 +86,7 @@ export interface PetSaveData {
     outputTokens: number
     requests: number
   }
+  bySource: Record<AgentSource, SourceStats>
   today: {
     date: string
     xp: number
@@ -98,11 +106,20 @@ export interface PetSaveData {
   updatedAt: string
 }
 
+export interface PlatformHookState {
+  source: AgentSource
+  installed: boolean
+  detected: boolean
+  configPath: string
+  note?: string
+}
+
 export interface HookStatus {
   installed: boolean
   configPath: string
   relayPath: string
   serverPort: number
+  platforms: Record<AgentSource, PlatformHookState>
 }
 
 export interface PetSnapshot extends PetSaveData {
@@ -142,8 +159,8 @@ export interface GraviApi {
   triggerEvolution: () => Promise<PetSnapshot>
   completeEvolution: (newForm: PetForm) => Promise<PetSnapshot>
   getHookStatus: () => Promise<HookStatus>
-  installHooks: () => Promise<HookStatus>
-  uninstallHooks: () => Promise<HookStatus>
+  installHooks: (source?: AgentSource) => Promise<HookStatus>
+  uninstallHooks: (source?: AgentSource) => Promise<HookStatus>
   simulateActivity: (kind: ActivityKind, toolName?: string) => Promise<void>
   getAutoLaunch: () => Promise<boolean>
   setAutoLaunch: (enabled: boolean) => Promise<boolean>

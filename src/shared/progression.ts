@@ -24,6 +24,11 @@ export function createInitialSave(now = new Date()): PetSaveData {
       outputTokens: 0,
       requests: 0,
     },
+    bySource: {
+      antigravity: { xp: 0, requests: 0, outputTokens: 0 },
+      'claude-code': { xp: 0, requests: 0, outputTokens: 0 },
+      codex: { xp: 0, requests: 0, outputTokens: 0 },
+    },
     today: {
       date: todayDateStr(now),
       xp: 0,
@@ -129,6 +134,19 @@ export function applyUsageEvent(save: PetSaveData, ev: UsageEvent, now = new Dat
   save.totals.outputTokens += ev.outputTokens
   save.totals.requests += 1
 
+  if (!save.bySource) {
+    save.bySource = {
+      antigravity: { xp: 0, requests: 0, outputTokens: 0 },
+      'claude-code': { xp: 0, requests: 0, outputTokens: 0 },
+      codex: { xp: 0, requests: 0, outputTokens: 0 },
+    }
+  }
+  const srcStats = save.bySource[ev.source] ?? { xp: 0, requests: 0, outputTokens: 0 }
+  srcStats.xp += deltaXp
+  srcStats.requests += 1
+  srcStats.outputTokens += ev.outputTokens
+  save.bySource[ev.source] = srcStats
+
   // Only count into "today" if event happened today
   const evDate = ev.timestamp ? todayDateStr(new Date(ev.timestamp)) : today
   if (evDate === today) {
@@ -147,6 +165,7 @@ export function applyUsageEvent(save: PetSaveData, ev: UsageEvent, now = new Dat
 
   save.recentEvents.unshift({
     id: ev.id,
+    source: ev.source,
     timestamp: ev.timestamp,
     model: ev.model,
     xp: deltaXp,
